@@ -23,7 +23,10 @@
     "onlyBuiltDependencies": [
       "esbuild",
       "sharp"
-    ]
+    ],
+    "overrides": {
+      "picomatch@2.3.1": "2.3.2"
+    }
   },
   "dependencies": {
     "@fontsource/ubuntu": "^5.3.0",
