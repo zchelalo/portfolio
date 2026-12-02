@@ -45,6 +45,7 @@
 
 ## Notas
 
+- El caso de NeuraClinic usa `record.png` (expediente con paciente ficticia) como imagen principal y abre la galería con la landing.
 - Las capturas de NeuraClinic de la aplicación usan una API ficticia interceptada; la landing se capturó desde su implementación pública.
 - Las capturas de Comledge provienen de un stack local aislado con PostgreSQL, MinIO y artículos de ejemplo creados para la revisión.
 - Las capturas de Cestia se generaron contra un stack local aislado, con correo en Mailpit y datos ficticios; no son capturas de producción.
