@@ -51,15 +51,23 @@ export type GalleryGroup = {
 }
 
 export const heroImages: Record<string, ImageMetadata> = {
-  neuraclinic: ncLanding,
-  comledge: clHome,
+  neuraclinic: ncRecord,
+  comledge: clArticles,
   cestia: ceList,
 }
 
 export const heroAlts: Record<string, Localized> = {
   neuraclinic: {
-    es: 'Landing pública de NeuraClinic',
-    en: 'NeuraClinic public landing',
+    es: 'Expediente de una paciente ficticia en NeuraClinic',
+    en: 'A fictional patient record in NeuraClinic',
+  },
+  comledge: {
+    es: 'Biblioteca de artículos de Comledge con datos de ejemplo',
+    en: 'Comledge article library with example data',
+  },
+  cestia: {
+    es: 'Lista de compras de Cestia con datos ficticios',
+    en: 'Cestia shopping list with fictional data',
   },
 }
 

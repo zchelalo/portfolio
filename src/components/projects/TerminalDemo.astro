@@ -11,23 +11,22 @@ const dict = getDictionary(locale)
 
 const lines = compact
   ? [
-      { text: '$ chaoslab -url http://127.0.0.1:8080/', prompt: true },
+      { text: '$ chaoslab -url http://127.0.0.1:8080/ -workers 3', prompt: true },
       { text: 'Attempts: 5', prompt: false },
       { text: 'Success Count: 5', prompt: false },
       { text: 'HTTP Unsuccessful: 0', prompt: false },
     ]
   : [
-      { text: '$ chaoslab -url http://127.0.0.1:8080/health -requests 5', prompt: true },
+      { text: '$ chaoslab -url http://127.0.0.1:8080/health -requests 5 -workers 3', prompt: true },
       { text: 'Attempts: 5', prompt: false },
       { text: 'Success Count: 5', prompt: false },
       { text: 'HTTP Unsuccessful Count: 0', prompt: false },
       { text: 'Request Failure Count: 0', prompt: false },
       { text: 'Incomplete Responses Count: 0', prompt: false },
-      { text: 'Total Elapsed Time: 42.18ms', prompt: false },
     ]
 ---
 
-<div class="terminal" role="img" aria-label={`${dict.mockup.terminalTitle}: ${dict.mockup.terminalNote}`}>
+<figure class="terminal">
   <div class="terminal__bar" aria-hidden="true">
     <i></i><i></i><i></i>
     <span>{dict.mockup.terminalTitle}</span>
@@ -37,5 +36,72 @@ const lines = compact
       <span class={line.prompt ? 'prompt' : undefined}>{line.text}{'\n'}</span>
     ))}</code></pre>
   </div>
-  {!compact && <p class="terminal__note">{dict.mockup.terminalNote}</p>}
-</div>
+  <figcaption class="terminal__note">{dict.mockup.terminalNote}</figcaption>
+</figure>
+
+<style>
+  .terminal {
+    margin: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: #07101d;
+    color: #dce8ff;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    overflow: hidden;
+  }
+
+  .terminal__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.55rem 0.75rem;
+    border-bottom: 1px solid #17283d;
+    background: #0a1727;
+  }
+
+  .terminal__bar i {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: #2c4260;
+  }
+
+  .terminal__bar i:first-child {
+    background: #7fa8ff;
+  }
+
+  .terminal__bar span {
+    margin-left: 0.45rem;
+    color: #8ea3bf;
+    font-size: 0.7rem;
+  }
+
+  .terminal__body {
+    padding: 0.85rem 0.95rem;
+    overflow-x: auto;
+  }
+
+  pre {
+    margin: 0;
+  }
+
+  code {
+    font-family: inherit;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .prompt {
+    color: #8ea3bf;
+  }
+
+  .terminal__note {
+    padding: 0.5rem 0.75rem;
+    border-top: 1px solid #17283d;
+    background: #08131f;
+    color: #8ea3bf;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+  }
+</style>

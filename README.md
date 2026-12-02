@@ -40,39 +40,43 @@ node scripts/serve-dist.mjs
 ```text
 src/
   assets/              Imágenes importadas y optimizadas por Astro
-  components/          Header, footer, tarjetas, galería, terminal, UI
+  components/
+    home/              Héroe, proyectos, experiencia, tecnologías, formación, contacto
+    layout/            Header, selector de tema, footer
+    projects/          Destacado, tarjetas, cabecera, figura, galería y terminal
+      figures/         Diagramas estáticos en HTML/CSS de cada caso
+    ui/                Iconos y encabezado de sección
   content/projects/    Ocho casos localizados (4 proyectos × ES/EN)
-  data/                Perfil, experiencia, formación, habilidades, galerías
+  data/                Perfil, experiencia, formación, certificación, habilidades
   i18n/                Diccionarios y helpers de rutas/localización
   layouts/             BaseLayout
   pages/               Rutas estáticas y endpoints de SEO
-  styles/              Tokens, estilos globales y movimiento
-  scripts/             Mejora progresiva (header, reveals)
+  styles/              Tokens, base global, lectura y movimiento
+  scripts/             Mejora progresiva (foco, idioma recordado)
 scripts/               Validación, capturas, CV, servidor local y generación de OG
 tests/                 Pruebas Playwright desktop/móvil
 ```
 
 ## Contenido
 
-Cada caso tiene un archivo `src/content/projects/<proyecto>.<locale>.md`. El frontmatter define slug público (`project`), idioma, orden, resumen, rol, periodo, estado, stack, destacados y enlaces permitidos.
+Cada caso tiene un archivo `src/content/projects/<proyecto>.<locale>.md`. El frontmatter define slug público (`project`), idioma, orden, resumen breve, gancho técnico (`hook`), rol, periodo, estado, stack, destacados y enlaces permitidos.
 
-El cuerpo debe conservar estas secciones:
-
-- ES: Contexto, Problema, Enfoque, Arquitectura, Decisiones, Resultados y estado.
-- EN: Context, Problem, Approach, Architecture, Decisions, Outcomes and status.
+El cuerpo necesita al menos cinco secciones `##` con contenido sustantivo. La narrativa es
+flexible, pero conviene cubrir contexto, problema, enfoque, arquitectura, decisiones y
+estado; los títulos y el orden pueden adaptarse a cada proyecto.
 
 `pnpm run validate` comprueba:
 
 - Pares ES/EN completos y orden único.
-- Secciones obligatorias.
-- Ausencia de cadenas internas prohibidas.
+- Presencia de `hook` y de al menos cinco secciones.
+- Ausencia de cadenas internas prohibidas y de nombres de empresas privadas.
 - Comledge sin URLs públicas de despliegue o código.
 - Cestia sin cálculo de deudas.
 - ChaosLab con separación entre funciones disponibles y conceptuales.
 
 ## Imágenes
 
-Las capturas publicadas se importan desde `src/assets/projects/` y Astro genera variantes WebP responsivas. Las imágenes de "Trabajo anterior" se retiraron junto con esa sección.
+Las capturas publicadas se importan desde `src/assets/projects/` y Astro genera variantes WebP responsivas. La portada y el índice muestran una captura por proyecto: expediente de NeuraClinic, biblioteca de Comledge y lista de Cestia; ChaosLab usa la terminal ilustrativa. El caso de NeuraClinic abre con el expediente clínico, no con la landing. Las imágenes de "Trabajo anterior" se retiraron junto con esa sección.
 
 Antes de añadir una captura nueva, sigue [`docs/capture-workflow.md`](docs/capture-workflow.md) y actualiza [`docs/image-inventory.md`](docs/image-inventory.md). Las capturas sin revisar y las sesiones de navegador no se versionan; solo se versionan las copias aprobadas en `src/assets/`.
 
@@ -96,7 +100,11 @@ pnpm run build:cv
 
 ## Navegación
 
-«Proyectos» lleva a la sección de la home (`#projects`); el índice completo se abre desde «Todos los proyectos». Los cambios de documento usan una transición nativa de 160 ms cuando el navegador la soporta y se desactiva con `prefers-reduced-motion`.
+«Proyectos» lleva a la sección de la home (`#projects`); el índice completo se abre desde «Todos los proyectos». La portada muestra un caso destacado y tres tarjetas visuales; el índice usa una cuadrícula de cuatro. Los enlaces a una sección de la misma página llevan el foco al destino, y el menú móvil lo devuelve a su botón al cerrarse.
+
+El guion de `chelalo_` parpadea con una animación de 1,3 s y el retrato está inclinado 2° hasta que el puntero pasa por encima. La reducción de movimiento del sistema detiene el cursor y la pintura progresiva de la línea de experiencia. El selector de tema queda como un único icono en el encabezado y se oculta sin JavaScript. Los cambios de documento usan una transición nativa de 160 ms cuando el navegador la soporta.
+
+No hay sección de artículos mientras no exista una pieza revisada y publicada.
 
 ## Privacidad
 

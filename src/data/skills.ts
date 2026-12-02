@@ -3,54 +3,39 @@ import type { Localized } from './types'
 export type SkillGroup = {
   id: string
   title: Localized
-  lead: Localized
   items: string[]
 }
 
 export const skillGroups: SkillGroup[] = [
   {
+    id: 'languages',
+    title: { es: 'Lenguajes', en: 'Languages' },
+    items: ['Go', 'TypeScript', 'JavaScript', 'SQL', 'HTML/CSS'],
+  },
+  {
     id: 'backend',
-    title: { es: 'Backend', en: 'Backend' },
-    lead: {
-      es: 'Servicios, contratos y lógica de dominio.',
-      en: 'Services, contracts and domain logic.',
-    },
-    items: ['Go', 'TypeScript', 'Node.js', 'REST', 'gRPC', 'JWT', 'RabbitMQ'],
+    title: { es: 'Backend y datos', en: 'Backend and data' },
+    items: ['PostgreSQL', 'gRPC', 'REST', 'RabbitMQ', 'sqlc', 'Drizzle', 'Zod'],
   },
   {
     id: 'frontend',
-    title: { es: 'Frontend', en: 'Frontend' },
-    lead: {
-      es: 'Interfaces mantenibles, accesibles y rápidas.',
-      en: 'Maintainable, accessible and fast interfaces.',
-    },
-    items: ['React', 'TypeScript', 'Vite', 'Astro', 'HTML/CSS', 'TanStack'],
+    title: { es: 'Frontend y móvil', en: 'Frontend and mobile' },
+    items: ['React', 'TanStack', 'Astro', 'Vite', 'Expo'],
   },
   {
-    id: 'data',
-    title: { es: 'Datos', en: 'Data' },
-    lead: {
-      es: 'Modelado, consultas y consistencia.',
-      en: 'Modeling, queries and consistency.',
-    },
-    items: ['PostgreSQL', 'MySQL', 'SQL', 'sqlc', 'Drizzle', 'S3 / MinIO'],
-  },
-  {
-    id: 'infra',
-    title: { es: 'Infraestructura', en: 'Infrastructure' },
-    lead: {
-      es: 'Entrega y operación de aplicaciones.',
-      en: 'Application delivery and operations.',
-    },
-    items: ['Docker', 'AWS S3', 'CloudFront', 'Lightsail', 'NGINX', 'GitHub Actions'],
+    id: 'infrastructure',
+    title: { es: 'Infraestructura y entrega', en: 'Infrastructure and delivery' },
+    items: ['AWS', 'Docker', 'GitHub Actions', 'NGINX', 'Terraform', 'MinIO'],
   },
   {
     id: 'quality',
-    title: { es: 'Calidad', en: 'Quality' },
-    lead: {
-      es: 'Pruebas y documentación como parte del producto.',
-      en: 'Testing and documentation as part of the product.',
-    },
-    items: ['Playwright', 'Vitest / Jest', 'Go testing', 'Technical writing', 'Git workflows'],
+    title: { es: 'Pruebas y documentación', en: 'Testing and documentation' },
+    items: ['Go testing', 'Playwright', 'Vitest / Jest', 'Technical writing'],
   },
 ]
+
+/** Owner-confirmed interests. Phrased as interests, not as delivered work. */
+export const interests: Localized = {
+  es: 'Fuera del backend de producto, me interesan la infraestructura, la automatización y CI/CD. Estoy explorando límites y cancelación con contexto en Go dentro de ChaosLab.',
+  en: 'Beyond product backend work, I am interested in infrastructure, automation and CI/CD. I am exploring limits and context cancellation in Go through ChaosLab.',
+}

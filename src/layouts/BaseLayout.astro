@@ -2,7 +2,11 @@
 import '@fontsource/ubuntu/400.css'
 import '@fontsource/ubuntu/500.css'
 import '@fontsource/ubuntu/700.css'
-import '@/styles/global.css'
+import '@fontsource/ubuntu-mono/400.css'
+import ubuntuRegular from '@fontsource/ubuntu/files/ubuntu-latin-400-normal.woff2?url'
+import '@/styles/base.css'
+import '@/styles/components.css'
+import '@/styles/prose.css'
 import '@/styles/motion.css'
 
 import Header from '@/components/layout/Header.astro'
@@ -42,12 +46,13 @@ const dict = getDictionary(locale)
 const siteUrl = Astro.site ?? new URL(site.url)
 const canonical = new URL(canonicalPath, siteUrl)
 const ogImage = new URL(image, siteUrl)
-const alternates = alternatePaths ?? { es: '/es/', en: '/en/' }
 const jsonLd = structuredData
   ? Array.isArray(structuredData)
     ? structuredData
     : [structuredData]
   : []
+const ogLocale = locale === 'es' ? 'es_MX' : 'en_US'
+const otherLocale = locale === 'es' ? 'en_US' : 'es_MX'
 ---
 
 <!doctype html>
@@ -58,15 +63,20 @@ const jsonLd = structuredData
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {!noindex && <link rel="alternate" hreflang="es" href={new URL(alternates.es, siteUrl)} />}
-    {!noindex && <link rel="alternate" hreflang="en" href={new URL(alternates.en, siteUrl)} />}
-    {!noindex && <link rel="alternate" hreflang="x-default" href={new URL(alternates.es, siteUrl)} />}
+    {alternatePaths && (
+      <>
+        <link rel="alternate" hreflang="es" href={new URL(alternatePaths.es, siteUrl)} />
+        <link rel="alternate" hreflang="en" href={new URL(alternatePaths.en, siteUrl)} />
+        <link rel="alternate" hreflang="x-default" href={new URL(alternatePaths.es, siteUrl)} />
+      </>
+    )}
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#f3f7fe" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#060f1f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#09111d" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content="Eduardo Saavedra" />
-    <meta property="og:locale" content={locale === 'es' ? 'es_MX' : 'en_US'} />
+    <meta property="og:locale" content={ogLocale} />
+    {alternatePaths && <meta property="og:locale:alternate" content={otherLocale} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -76,6 +86,13 @@ const jsonLd = structuredData
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <link
+      rel="preload"
+      href={ubuntuRegular}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="sitemap" href="/sitemap.xml" />
     {jsonLd.map((data) => (
@@ -83,6 +100,7 @@ const jsonLd = structuredData
     ))}
     <script is:inline>
       (() => {
+        document.documentElement.dataset.js = 'true'
         try {
           const stored = localStorage.getItem('theme')
           const theme =

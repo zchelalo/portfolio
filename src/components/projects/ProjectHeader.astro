@@ -1,0 +1,208 @@
+---
+import { Image } from 'astro:assets'
+import type { CollectionEntry } from 'astro:content'
+import TerminalDemo from '@/components/projects/TerminalDemo.astro'
+import Icon from '@/components/ui/Icon.astro'
+import { heroAlts, heroImages } from '@/data/galleries'
+import { getDictionary, projectsPath, type Locale } from '@/i18n/ui'
+
+type Props = {
+  entry: CollectionEntry<'projects'>
+}
+
+const { entry } = Astro.props
+const locale = entry.data.locale as Locale
+const dict = getDictionary(locale)
+const { data } = entry
+const hero = heroImages[data.project]
+const imageAlt =
+  heroAlts[data.project]?.[locale] ??
+  (locale === 'es'
+    ? `${data.title} — captura con datos de demostración`
+    : `${data.title} — screenshot with demonstration data`)
+---
+
+<header class="project-head">
+  <div class="container">
+    <a class="back-link" href={projectsPath(locale)}>
+      <Icon name="chevron-left" size={14} />
+      {dict.project.allProjects}
+    </a>
+
+    <h1>{data.title}</h1>
+    <p class="project-summary">{data.summary}</p>
+    <p class="project-hook">
+      <Icon name="terminal" size={14} />
+      {data.hook}
+    </p>
+
+    <dl class="project-meta">
+      <div>
+        <dt>{dict.project.role}</dt>
+        <dd>{data.role}</dd>
+      </div>
+      <div>
+        <dt>{dict.project.period}</dt>
+        <dd>{data.period}</dd>
+      </div>
+      <div>
+        <dt>{dict.project.status}</dt>
+        <dd>{data.status}</dd>
+      </div>
+    </dl>
+
+    {data.links.length > 0 && (
+      <div class="project-links">
+        {data.links.map((link) => (
+          <a
+            class="button button--primary button--small"
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {link.kind === 'live' ? dict.project.live : dict.project.repo}
+            <Icon name="arrow-up-right" size={14} />
+          </a>
+        ))}
+      </div>
+    )}
+
+    {hero && (
+      <figure class="project-media">
+        <div class="project-media__frame">
+          <Image
+            src={hero}
+            alt={imageAlt}
+            widths={[640, 960, 1280]}
+            sizes="(max-width: 1200px) 100vw, 72rem"
+            quality={78}
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+        <figcaption>
+          <span>{imageAlt}</span>
+          <span>{dict.project.demoData}</span>
+        </figcaption>
+      </figure>
+    )}
+
+    {data.project === 'chaoslab' && (
+      <div class="project-showcase">
+        <TerminalDemo locale={locale} />
+      </div>
+    )}
+  </div>
+</header>
+
+<style>
+  .project-head {
+    padding-top: clamp(1.75rem, 4vw, 3rem);
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-bottom: 1.25rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-decoration: none;
+  }
+
+  .back-link:hover {
+    color: var(--accent);
+  }
+
+  h1 {
+    max-width: 40rem;
+    font-size: clamp(2.1rem, 4.5vw, 3rem);
+  }
+
+  .project-summary {
+    max-width: 44rem;
+    margin-top: 0.8rem;
+    color: var(--text-soft);
+    font-size: clamp(1rem, 1.4vw, 1.1rem);
+  }
+
+  .project-hook {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    width: fit-content;
+    margin-top: 0.9rem;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    color: var(--text-soft);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+
+  .project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2.5rem;
+    margin-top: 1.5rem;
+    padding-block: 0.85rem;
+    border-block: 1px solid var(--line);
+  }
+
+  .project-meta dt {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .project-meta dd {
+    margin: 0.1rem 0 0;
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+  }
+
+  .project-media {
+    margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .project-media__frame {
+    padding: 0.5rem;
+    background: var(--media-frame);
+  }
+
+  .project-media img {
+    width: 100%;
+    border-radius: var(--radius-sm);
+  }
+
+  .project-media figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.3rem 1rem;
+    padding: 0.6rem 0.85rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.76rem;
+  }
+
+  .project-showcase {
+    max-width: 52rem;
+    margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+</style>

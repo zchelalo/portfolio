@@ -1,0 +1,190 @@
+---
+import type { Locale } from '@/i18n/ui'
+
+type Props = {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+
+const copy = {
+  es: {
+    aria: 'Flujo de compra con idempotencia y control de versión',
+    request: 'Petición de compra',
+    headers: ['Idempotency-Key', 'Versión esperada del artículo'],
+    transaction: 'Una transacción',
+    steps: ['Reserva la clave', 'Comprueba la versión', 'Registra la compra', 'Añade la actividad'],
+    outcomes: [
+      { code: '201', label: 'Compra registrada' },
+      { code: '201', label: 'Reintento: misma clave, mismo resultado' },
+      { code: '409', label: 'version_conflict: no se sobrescribe' },
+    ],
+    note: 'Las compras revertidas no se corrigen; el historial conserva la trazabilidad. No existe cálculo de deudas ni liquidaciones.',
+  },
+  en: {
+    aria: 'Purchase flow with idempotency and version checks',
+    request: 'Purchase request',
+    headers: ['Idempotency-Key', 'Expected item version'],
+    transaction: 'One transaction',
+    steps: ['Reserve the key', 'Check the version', 'Write the purchase', 'Append the activity'],
+    outcomes: [
+      { code: '201', label: 'Purchase recorded' },
+      { code: '201', label: 'Retry: same key, same result' },
+      { code: '409', label: 'version_conflict: no overwrite' },
+    ],
+    note: 'Reversed purchases cannot be corrected; history keeps the trail. There is no debt or settlement calculation.',
+  },
+}
+
+const t = copy[locale]
+---
+
+<div class="diagram" role="group" aria-label={t.aria}>
+  <div class="request">
+    <span class="request__label">{t.request}</span>
+    <ul class="request__headers">
+      {t.headers.map((header) => <li>{header}</li>)}
+    </ul>
+  </div>
+
+  <p class="down" aria-hidden="true">↓</p>
+
+  <div class="transaction">
+    <p class="transaction__label">{t.transaction}</p>
+    <ol class="transaction__steps">
+      {t.steps.map((step, index) => (
+        <li>
+          <span class="transaction__index" aria-hidden="true">{index + 1}</span>
+          {step}
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <p class="down" aria-hidden="true">↓</p>
+
+  <ul class="outcomes">
+    {t.outcomes.map((outcome) => (
+      <li>
+        <code>{outcome.code}</code>
+        <span>{outcome.label}</span>
+      </li>
+    ))}
+  </ul>
+
+  <p class="diagram__note">{t.note}</p>
+</div>
+
+<style>
+  .diagram {
+    display: grid;
+    justify-items: start;
+    gap: 0.45rem;
+  }
+
+  .request,
+  .transaction {
+    width: min(100%, 34rem);
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .request__label,
+  .transaction__label {
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .request__headers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.45rem;
+  }
+
+  .request__headers li {
+    padding: 0.15rem 0.45rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    color: var(--text-soft);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+  }
+
+  .down {
+    margin: 0;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+  }
+
+  .transaction__steps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem;
+    margin-top: 0.55rem;
+  }
+
+  .transaction__steps li {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--text-soft);
+    font-size: 0.8rem;
+  }
+
+  .transaction__index {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--accent-contrast);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+  }
+
+  .outcomes {
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .outcomes li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem;
+    color: var(--text-soft);
+    font-size: 0.8rem;
+  }
+
+  .outcomes code {
+    padding: 0.1rem 0.35rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+  }
+
+  .diagram__note {
+    margin-top: 0.4rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.78rem;
+  }
+
+  @media (max-width: 700px) {
+    .transaction__steps {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

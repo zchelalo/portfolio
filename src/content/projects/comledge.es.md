@@ -2,7 +2,8 @@
 project: comledge
 locale: es
 title: Comledge
-summary: Plataforma documental empresarial con artículos versionados, publicación, adjuntos privados y búsqueda filtrada por permisos.
+summary: Base de conocimiento con artículos versionados, búsqueda y permisos de acceso por artículo.
+hook: Búsqueda con ACL y versionado
 role: Backend y producto
 period: '2026 — Actualidad'
 status: Proyecto privado

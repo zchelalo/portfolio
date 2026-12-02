@@ -1,4 +1,5 @@
 ---
+import SectionHeading from '@/components/ui/SectionHeading.astro'
 import { experience } from '@/data/experience'
 import { formatPeriod, getDictionary, type Locale } from '@/i18n/ui'
 
@@ -10,41 +11,240 @@ const { locale } = Astro.props
 const dict = getDictionary(locale)
 ---
 
-<div class="timeline">
-  {experience.map((item, index) => {
-    const period = formatPeriod(item.start, item.end, locale, dict.experience.current)
-    return (
-      <article
-        class="timeline-item reveal"
-        data-current={String(item.end === null)}
-        style={`--reveal-delay: ${index * 80}ms`}
-      >
-        <div class="timeline-item__head">
-          <div>
-            <p class="timeline-item__role">{item.role[locale]}</p>
-            <h3>{item.company}</h3>
-          </div>
-          <span class="timeline-item__period">{period}</span>
-        </div>
-        <p class="timeline-item__summary">{item.summary[locale]}</p>
-        <details open={index === 0}>
-          <summary>{dict.experience.details}</summary>
-          <div class="timeline-item__detail">
-            {item.highlights.map((highlight) => (
-              <div class="timeline-highlight">
-                <strong>{highlight.title[locale]}</strong>
-                <p>{highlight.body[locale]}</p>
+<section class="section" id="experience">
+  <div class="container">
+    <SectionHeading title={dict.sections.experienceTitle} />
+
+    <div class="timeline-wrap" data-timeline>
+      <span class="timeline__progress" aria-hidden="true"></span>
+      <ol class="timeline">
+        {experience.map((item) => {
+          const period = formatPeriod(item.start, item.end, locale, dict.experience.current)
+          return (
+            <li class="entry" data-current={String(item.end === null)}>
+              <div class="entry__meta">
+                <p class="entry__period">{period}</p>
+                <h3>{item.role[locale]}</h3>
+                <p class="entry__org">{item.org[locale]}</p>
+                <p class="entry__context">{item.context[locale]}</p>
               </div>
-            ))}
-          </div>
-        </details>
-        <div class="timeline-item__footer">
-          <ul class="tag-list" aria-label={dict.experience.stack}>
-            {item.stack.map((tech) => <li class="tag">{tech}</li>)}
-          </ul>
-          {item.end === null && <span class="status-dot">{dict.experience.current}</span>}
-        </div>
-      </article>
-    )
-  })}
-</div>
+
+              <div class="entry__body">
+                <p class="entry__summary">{item.summary[locale]}</p>
+
+                <ul class="entry__points">
+                  {item.highlights.map((highlight) => (
+                    <li>
+                      <strong>{highlight.title[locale]}.</strong>
+                      {highlight.body[locale]}
+                    </li>
+                  ))}
+                </ul>
+
+                <ul class="tag-list" aria-label={dict.experience.stack}>
+                  {item.stack.map((tech) => <li class="tag">{tech}</li>)}
+                </ul>
+              </div>
+            </li>
+          )
+        })}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .timeline-wrap {
+    --timeline-start: 0.575rem;
+    position: relative;
+    padding-left: 1.4rem;
+  }
+
+  /* The track starts at the centre of the first marker, not above it. */
+  .timeline-wrap::before {
+    content: '';
+    position: absolute;
+    top: var(--timeline-start);
+    bottom: 0;
+    left: 0;
+    width: 1px;
+    background: var(--line);
+  }
+
+  .timeline__progress {
+    position: absolute;
+    top: var(--timeline-start);
+    left: 0;
+    width: 1px;
+    height: calc(100% - var(--timeline-start));
+    background: var(--accent);
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+
+  .timeline {
+    display: grid;
+    gap: 0;
+  }
+
+  .entry {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(12rem, 0.55fr) minmax(0, 1.45fr);
+    gap: 0.75rem 2.5rem;
+    padding-block: 1.6rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .entry:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .entry:last-child {
+    padding-bottom: 0;
+  }
+
+  .entry::before {
+    content: '';
+    position: absolute;
+    top: 1.85rem;
+    left: calc(-1.4rem - 0.3rem);
+    width: 0.55rem;
+    height: 0.55rem;
+    border: 2px solid var(--bg);
+    border-radius: 50%;
+    background: var(--line-strong);
+  }
+
+  .entry:first-child::before {
+    top: 0.3rem;
+  }
+
+  .entry[data-current='true']::before {
+    background: var(--accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent);
+  }
+
+  .entry__meta {
+    display: grid;
+    align-content: start;
+    gap: 0.15rem;
+  }
+
+  .entry__period {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.02em;
+  }
+
+  .entry[data-current='true'] .entry__period {
+    color: var(--accent);
+  }
+
+  h3 {
+    margin-top: 0.15rem;
+    font-size: 1.2rem;
+  }
+
+  .entry[data-current='true'] h3 {
+    font-size: 1.35rem;
+  }
+
+  .entry__org {
+    color: var(--text-soft);
+    font-size: 0.88rem;
+    font-weight: 500;
+  }
+
+  .entry__context {
+    color: var(--muted);
+    font-size: 0.84rem;
+  }
+
+  .entry__body {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+  }
+
+  .entry__summary {
+    max-width: 46rem;
+    color: var(--text-soft);
+    font-size: 0.95rem;
+  }
+
+  .entry__points {
+    display: grid;
+    gap: 0.4rem;
+    max-width: 50rem;
+  }
+
+  .entry__points li {
+    position: relative;
+    padding-left: 0.9rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .entry__points li::before {
+    content: '';
+    position: absolute;
+    top: 0.62em;
+    left: 0;
+    width: 0.28rem;
+    height: 0.28rem;
+    border-radius: 50%;
+    background: var(--line-strong);
+  }
+
+  .entry__points strong {
+    margin-right: 0.25rem;
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  @media (max-width: 800px) {
+    .entry {
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+    }
+
+    .entry__period {
+      margin-bottom: 0.2rem;
+    }
+  }
+</style>
+
+<script>
+  const wrap = document.querySelector<HTMLElement>('[data-timeline]')
+  const fill = wrap?.querySelector<HTMLElement>('.timeline__progress')
+
+  if (wrap && fill) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let frame = 0
+
+    const update = () => {
+      frame = 0
+      if (reduce.matches) {
+        fill.style.transform = 'scaleY(1)'
+        return
+      }
+      const rect = wrap.getBoundingClientRect()
+      const readingLine = window.innerHeight * 0.6
+      const filled = Math.min(Math.max(readingLine - rect.top, 0), rect.height)
+      fill.style.transform = `scaleY(${rect.height > 0 ? filled / rect.height : 1})`
+    }
+
+    const request = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+
+    update()
+    window.addEventListener('scroll', request, { passive: true })
+    window.addEventListener('resize', request)
+    reduce.addEventListener('change', update)
+  }
+</script>

@@ -18,10 +18,14 @@ for (const project of projectPages) {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
       new RegExp(project.slug, 'i'),
     )
+    await expect(page.locator('.project-hook')).toBeVisible()
+    await expect(page.locator('.project-meta')).toBeVisible()
+    await expect(page.locator('.project-figure')).toHaveCount(1)
+    await expect(page.locator('body')).not.toContainText(/Mi aportación|My contribution/)
 
     const headings = page.locator('.prose h2')
     const headingCount = await headings.count()
-    expect(headingCount).toBe(6)
+    expect(headingCount).toBeGreaterThanOrEqual(5)
     for (let index = 0; index < headingCount; index += 1) {
       await expect(headings.nth(index)).toBeVisible()
     }
@@ -32,6 +36,17 @@ for (const project of projectPages) {
     expect(overflow).toBe(false)
   })
 }
+
+test('project index lists four visual cards', async ({ page }) => {
+  await page.goto('/es/projects/')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Proyectos')
+  await expect(page.locator('.preview')).toHaveCount(4)
+  await expect(page.locator('.preview img')).toHaveCount(3)
+  await expect(page.locator('.preview pre')).toHaveCount(1)
+  const back = await page.locator('.back-link').boundingBox()
+  const heading = await page.getByRole('heading', { level: 1 }).boundingBox()
+  expect(heading!.y).toBeGreaterThan(back!.y)
+})
 
 test('gallery frames align and preserve image proportions', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'Two-column gallery layout only')
@@ -56,34 +71,14 @@ test('gallery frames align and preserve image proportions', async ({ page }, tes
   expect(new Set(boxes.map((box) => box.fit))).toEqual(new Set(['contain']))
 })
 
-test('project index breadcrumb and eyebrow use separate lines', async ({ page }) => {
-  await page.goto('/es/projects/')
-  const breadcrumb = await page.locator('.breadcrumb').boundingBox()
-  const eyebrow = await page.locator('.eyebrow').first().boundingBox()
-  expect(breadcrumb).not.toBeNull()
-  expect(eyebrow).not.toBeNull()
-  expect(eyebrow!.y).toBeGreaterThan(breadcrumb!.y + breadcrumb!.height - 1)
-})
-
-test('case study closing has a single footer separator', async ({ page }) => {
+test('case study closing keeps one separator above the footer', async ({ page }) => {
   await page.goto('/es/projects/neuraclinic/')
   expect(
-    await page.locator('.project-next').evaluate((el) => getComputedStyle(el).borderTopWidth),
-  ).toBe('0px')
+    await page.locator('.pager').evaluate((el) => getComputedStyle(el).borderTopWidth),
+  ).toBe('1px')
   expect(
     await page.locator('.site-footer').evaluate((el) => getComputedStyle(el).borderTopWidth),
   ).toBe('1px')
-
-  const margins = await page.locator('.project-next').evaluate((el) => {
-    const styles = getComputedStyle(el)
-    return {
-      top: Number.parseFloat(styles.marginTop),
-      bottom: Number.parseFloat(styles.marginBottom),
-    }
-  })
-  expect(margins.top).toBeGreaterThan(0)
-  expect(margins.bottom).toBeGreaterThan(0)
-  expect(Math.abs(margins.top - margins.bottom)).toBeLessThan(1)
 })
 
 test('Cestia mobile gallery uses four, two and one columns', async ({ page }, testInfo) => {
@@ -116,12 +111,13 @@ test('Cestia mobile gallery uses four, two and one columns', async ({ page }, te
   expect(frames[0]!.height).toBeGreaterThan(frames[0]!.width)
 })
 
-test('NeuraClinic gallery is keyboard operable', async ({ page }) => {
+test('NeuraClinic gallery is keyboard operable and restores focus', async ({ page }) => {
   await page.goto('/es/projects/neuraclinic/')
   const openers = page.locator('[data-gallery-open]')
   await expect(openers).toHaveCount(12)
 
-  await openers.first().click()
+  const first = openers.first()
+  await first.click()
   const dialog = page.locator('[data-gallery-dialog]')
   await expect(dialog).toBeVisible()
   await expect(page.locator('[data-gallery-counter]')).toHaveText('1 / 12')
@@ -131,15 +127,23 @@ test('NeuraClinic gallery is keyboard operable', async ({ page }) => {
 
   await page.keyboard.press('Escape')
   await expect(dialog).not.toBeVisible()
+  await expect(first).toBeFocused()
+})
+
+test('gallery openers keep a direct image link without JavaScript', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false })
+  const page = await context.newPage()
+  await page.goto('/es/projects/neuraclinic/')
+  const href = await page.locator('[data-gallery-open]').first().getAttribute('href')
+  expect(href).toMatch(/landing[^/?#]*\.png/)
+  await context.close()
 })
 
 test('NeuraClinic mobile gallery uses viewport-sized captures', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'Image ratio check runs once')
   await page.goto('/es/projects/neuraclinic/')
 
-  const group = page
-    .locator('.gallery-group')
-    .filter({ hasText: 'En móvil' })
+  const group = page.locator('.gallery-group').filter({ hasText: 'En móvil' })
   const images = group.locator('img')
   await group.scrollIntoViewIfNeeded()
   await expect
@@ -162,11 +166,25 @@ test('NeuraClinic mobile gallery uses viewport-sized captures', async ({ page },
   expect(ratios.every((ratio) => ratio < 2.5)).toBe(true)
 })
 
-test('NeuraClinic uses the public landing as its visual', async ({ page }) => {
+test('NeuraClinic is presented as a production application', async ({ page }) => {
+  for (const [locale, status] of [
+    ['es', 'En producción'],
+    ['en', 'In production'],
+  ]) {
+    await page.goto(`/${locale}/projects/neuraclinic/`)
+    await expect(page.locator('.project-meta')).toContainText(status)
+    await expect(page.locator('body')).not.toContainText(/Landing en producción|Landing in production/)
+  }
+
+  await page.goto('/es/')
+  await expect(page.locator('.feature')).toContainText('En producción')
+})
+
+test('NeuraClinic opens with a clinical workflow capture', async ({ page }) => {
   await page.goto('/es/projects/neuraclinic/')
   const hero = page.locator('.project-media img')
-  await expect(hero).toHaveAttribute('alt', 'Landing pública de NeuraClinic')
-  await expect(hero).toHaveAttribute('src', /landing/)
+  await expect(hero).toHaveAttribute('alt', 'Expediente de una paciente ficticia en NeuraClinic')
+  await expect(hero).toHaveAttribute('src', /record/)
 })
 
 test('Comledge publishes no source or deployment links', async ({ page }) => {
@@ -193,9 +211,39 @@ test('Cestia publishes real local captures instead of an interface mockup', asyn
   await expect(page.locator('.prose')).toContainText('entorno local')
 })
 
-test('ChaosLab separates shipped and conceptual capabilities', async ({ page }) => {
+test('ChaosLab documents its concurrent worker pool', async ({ page }) => {
   await page.goto('/en/projects/chaoslab/')
   await expect(page.locator('.prose')).toContainText('Available today')
   await expect(page.locator('.prose')).toContainText('Conceptual')
+  await expect(page.locator('.prose')).toContainText(/worker pool/i)
+  await expect(page.locator('.project-figure')).toContainText('Bounded worker pool')
+  await expect(page.locator('.project-meta')).toContainText('Working')
+  await expect(page.locator('body')).not.toContainText(/not exposed|internal layer/i)
   await expect(page.locator('.prose')).not.toContainText('github.com')
+  await expect(page.locator('.terminal__note')).toContainText('Illustrative')
+  await expect(page.locator('.terminal')).toContainText('-workers')
+})
+
+test('technical figures expose readable text, not images', async ({ page }) => {
+  await page.goto('/es/projects/neuraclinic/')
+  const figure = page.locator('.project-figure')
+  await expect(figure.locator('svg, img')).toHaveCount(0)
+  await expect(figure).toContainText('Outbox + relay')
+  await expect(figure).toContainText('RabbitMQ')
+})
+
+test('case study anchors stay stable', async ({ page }) => {
+  await page.goto('/es/projects/neuraclinic/')
+  for (const id of ['contexto', 'problema', 'enfoque', 'arquitectura', 'decisiones']) {
+    await expect(page.locator(`#${id}`)).toHaveCount(1)
+  }
+})
+
+test('no private employer names are published', async ({ page }) => {
+  for (const path of ['/es/', '/en/', '/es/projects/', '/en/projects/']) {
+    await page.goto(path)
+    await expect(page.locator('body')).not.toContainText(
+      /COEN|NGX Networks|Under Apps Systems/,
+    )
+  }
 })

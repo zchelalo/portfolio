@@ -1,0 +1,97 @@
+---
+import type { Locale } from '@/i18n/ui'
+
+type Props = {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+
+const copy = {
+  es: {
+    aria: 'Ruta de ejecución de ChaosLab',
+    cli: 'CLI: -url, -requests, -workers',
+    validate: 'Validación: http, 127.0.0.1, 1–20',
+    client: 'Cliente HTTP: 2 s, 1 MB, sin redirects',
+    run: 'Pool de workers acotado',
+    classify: 'Clasificación y resumen',
+    note: 'La suma de duraciones es tiempo agregado, no tiempo de pared. La ruta secuencial permanece en la capa de carga como referencia.',
+  },
+  en: {
+    aria: 'ChaosLab execution path',
+    cli: 'CLI: -url, -requests, -workers',
+    validate: 'Validation: http, 127.0.0.1, 1–20',
+    client: 'HTTP client: 2 s, 1 MB, no redirects',
+    run: 'Bounded worker pool',
+    classify: 'Classification and summary',
+    note: 'Total elapsed is the sum of individual durations, not wall-clock time. The sequential route remains in the load layer as a reference.',
+  },
+}
+
+const t = copy[locale]
+const main = [t.cli, t.validate, t.client, t.run, t.classify]
+---
+
+<div class="diagram" role="group" aria-label={t.aria}>
+  <ol class="pipeline">
+    {main.map((step, index) => (
+      <li>
+        <span class="pipeline__box">{step}</span>
+        {index < main.length - 1 && <span class="pipeline__arrow" aria-hidden="true">→</span>}
+      </li>
+    ))}
+  </ol>
+
+  <p class="diagram__note">{t.note}</p>
+</div>
+
+<style>
+  .pipeline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .pipeline li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .pipeline__box {
+    padding: 0.35rem 0.55rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text-soft);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    line-height: 1.4;
+  }
+
+  .pipeline__arrow {
+    color: var(--muted);
+  }
+
+  .diagram__note {
+    margin-top: 0.7rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.78rem;
+  }
+
+  @media (max-width: 700px) {
+    .pipeline li {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.2rem;
+    }
+
+    .pipeline__arrow {
+      transform: rotate(90deg);
+      margin-left: 0.5rem;
+    }
+  }
+</style>

@@ -1,0 +1,226 @@
+/* Site header, brand cursor, navigation and the mobile menu. */
+
+.site-header {
+    padding-block: 0.6rem;
+    border-bottom: 1px solid transparent;
+  }
+
+  .site-header[data-scrolled='true'] {
+    border-color: var(--line);
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    backdrop-filter: blur(10px);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    min-height: 2.9rem;
+  }
+
+  .brand {
+    font-size: 1.08rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  .brand-cursor {
+    display: inline-block;
+    color: var(--accent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .brand-cursor {
+      animation: brand-blink 1.3s steps(1, end) infinite;
+    }
+  }
+
+  @keyframes brand-blink {
+    0%,
+    49% {
+      opacity: 1;
+    }
+    50%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* Without JavaScript there is no way to pause the cursor. */
+  html:not([data-js]) .brand-cursor {
+    animation: none;
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .brand-cursor {
+      animation: none;
+      opacity: 1;
+    }
+  }
+
+  @media print {
+    .brand-cursor {
+      animation: none;
+      opacity: 1;
+    }
+  }
+
+  .nav-desktop {
+    display: flex;
+    align-items: center;
+    gap: 1.35rem;
+    margin-left: auto;
+  }
+
+  .nav-desktop a {
+    color: var(--text-soft);
+    font-size: 0.88rem;
+    text-decoration: none;
+    text-underline-offset: 0.32em;
+  }
+
+  .nav-desktop a:hover,
+  .nav-desktop a[aria-current='true'] {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-left: auto;
+  }
+
+  .cv-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.25rem;
+    padding-inline: 0.35rem;
+    color: var(--text-soft);
+    font-size: 0.85rem;
+    text-decoration: none;
+  }
+
+  .cv-link:hover {
+    color: var(--accent);
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+    color: var(--text-soft);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+
+  .lang-switch:hover {
+    color: var(--accent);
+  }
+
+  .mobile-nav {
+    position: relative;
+    display: none;
+  }
+
+  .mobile-nav summary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--text-soft);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .mobile-nav summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile-nav[open] summary {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .mobile-nav__panel {
+    position: absolute;
+    top: calc(100% + 0.55rem);
+    right: 0;
+    z-index: 60;
+    display: grid;
+    width: min(18rem, calc(100vw - 2rem));
+    padding: 0.4rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .mobile-nav__panel a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 2.75rem;
+    padding: 0.45rem 0.65rem;
+    border-radius: var(--radius-sm);
+    color: var(--text-soft);
+    text-decoration: none;
+  }
+
+  .mobile-nav__panel a:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .mobile-nav__cv {
+    margin-top: 0.3rem;
+    border-top: 1px solid var(--line);
+    color: var(--accent);
+  }
+
+  @media (min-width: 901px) {
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .nav-desktop,
+    .cv-link {
+      display: none;
+    }
+
+    .mobile-nav {
+      display: block;
+    }
+
+    .header-actions {
+      gap: 0.3rem;
+    }
+
+    .lang-switch {
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .brand {
+      font-size: 1rem;
+    }
+  }

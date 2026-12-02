@@ -1,0 +1,70 @@
+---
+type Props = {
+  title: string
+  caption: string
+}
+
+const { title, caption } = Astro.props
+---
+
+<figure class="project-figure">
+  <figcaption class="project-figure__head">
+    <span class="project-figure__label">Fig. 1</span>
+    <span>{title}</span>
+  </figcaption>
+  <div class="project-figure__canvas">
+    <slot />
+  </div>
+  <p class="project-figure__caption">{caption}</p>
+</figure>
+
+<style>
+  .project-figure {
+    margin: clamp(2rem, 4vw, 3rem) 0 0;
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+
+  .project-figure__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.6rem;
+    margin-bottom: 1.1rem;
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+
+  .project-figure__label {
+    padding: 0.1rem 0.4rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+  }
+
+  .project-figure__canvas {
+    padding: clamp(0.75rem, 2vw, 1.25rem);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+  }
+
+  .project-figure__caption {
+    margin-top: 0.9rem;
+    color: var(--muted);
+    font-size: 0.83rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 700px) {
+    .project-figure {
+      padding: 0.85rem;
+    }
+  }
+</style>

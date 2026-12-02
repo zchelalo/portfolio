@@ -5,10 +5,6 @@ export const site = {
   url: 'https://chelalo.me',
   name: 'Eduardo Saavedra',
   shortName: 'Chelalo',
-  role: {
-    es: 'Software Engineer',
-    en: 'Software Engineer',
-  },
   email: 'eduardosaavedra687@gmail.com',
   location: {
     es: 'México',
@@ -41,7 +37,7 @@ export function contactLinks(locale: Locale): SiteLink[] {
       external: true,
     },
     {
-      label: locale === 'es' ? 'Currículum en PDF' : 'PDF resume',
+      label: locale === 'es' ? 'CV en PDF' : 'PDF resume',
       href: site.cv[locale],
     },
   ]
