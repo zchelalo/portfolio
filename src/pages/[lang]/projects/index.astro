@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
-import ProjectCard from '@/components/projects/ProjectCard.astro'
+import ProjectPreview from '@/components/projects/ProjectPreview.astro'
 import Icon from '@/components/ui/Icon.astro'
 import { getProjects } from '@/lib/projects'
 import { heroImages } from '@/data/galleries'
@@ -34,11 +34,10 @@ const structuredData = {
 >
   <section class="section projects-intro">
     <div class="container">
-      <a class="breadcrumb" href={homePath(locale)}>
-        <Icon name="chevron-left" size={15} />
+      <a class="back-link" href={homePath(locale)}>
+        <Icon name="chevron-left" size={14} />
         {dict.nav.home}
       </a>
-      <p class="eyebrow">{dict.sections.workEyebrow}</p>
       <h1>{dict.sections.workTitle}</h1>
       <p class="projects-lead">{dict.sections.workLead}</p>
     </div>
@@ -46,13 +45,14 @@ const structuredData = {
 
   <section class="section section--tight projects-list">
     <div class="container">
-      <div class="work-grid">
-        {projects.map((project, index) => (
-          <ProjectCard
+      <div class="projects-grid">
+        {projects.map((project) => (
+          <ProjectPreview
             entry={project}
             locale={locale}
             image={heroImages[project.data.project]}
-            index={index}
+            terminal={project.data.project === 'chaoslab'}
+            level={2}
           />
         ))}
       </div>
@@ -62,21 +62,46 @@ const structuredData = {
 
 <style>
   .projects-intro {
-    padding-bottom: 2rem;
+    padding-bottom: 1rem;
   }
 
-  .projects-intro h1 {
-    max-width: 50rem;
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-bottom: 1.25rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-decoration: none;
+  }
+
+  .back-link:hover {
+    color: var(--accent);
+  }
+
+  h1 {
+    max-width: 40rem;
   }
 
   .projects-lead {
-    max-width: 48rem;
-    margin-top: 1rem;
+    max-width: 44rem;
+    margin-top: 0.8rem;
     color: var(--muted);
-    font-size: 1.02rem;
   }
 
   .projects-list {
-    padding-top: 1rem;
+    padding-top: 1.5rem;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.5rem);
+  }
+
+  @media (max-width: 640px) {
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

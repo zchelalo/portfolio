@@ -2,7 +2,8 @@
 project: neuraclinic
 locale: es
 title: NeuraClinic
-summary: SaaS para psicólogos independientes que reúne agenda, expediente clínico, notas, evaluaciones y reportes en un solo flujo de trabajo.
+summary: Plataforma para psicólogos independientes que reúne agenda, expedientes clínicos, notas y evaluaciones.
+hook: Servicios gRPC, outbox y archivos
 role: Ingeniería de producto
 period: '2026 — Actualidad'
 status: En producción
@@ -28,7 +29,7 @@ links:
 
 ## Contexto
 
-NeuraClinic es un producto SaaS para psicólogos independientes. La aplicación conecta agenda, pacientes, expediente, notas clínicas, evaluaciones psicológicas, archivos y reportes dentro de un mismo recorrido. La landing pública está en producción y la aplicación distingue dos espacios: administración de la plataforma y trabajo clínico.
+NeuraClinic es un producto SaaS para psicólogos independientes. La aplicación conecta agenda, pacientes, expediente, notas clínicas, evaluaciones psicológicas, archivos y reportes dentro de un mismo recorrido. Está en producción y distingue dos espacios: administración de la plataforma y trabajo clínico.
 
 ## Problema
 
@@ -40,7 +41,7 @@ El reto no era solo agregar pantallas: había que modelar pacientes, citas, nota
 
 Tomé el expediente del paciente como unidad central del producto. A partir de ahí, la agenda prepara la sesión, las notas documentan lo ocurrido, las evaluaciones agregan seguimiento y los reportes permiten compartir información sin reconstruir el caso.
 
-El trabajo incluyó el frontend clínico y administrativo, la integración con servicios backend, flujos de autenticación y autorización, gestión de archivos y exportaciones. También trabajé la landing pública en Astro: presenta el producto, ordena el recorrido clínico y mantiene el contenido en español e inglés. Las capturas de este caso se generaron con datos ficticios de demostración.
+El trabajo incluyó el frontend clínico y administrativo, la integración con servicios backend, flujos de autenticación y autorización, gestión de archivos y exportaciones. También trabajé la landing pública en Astro: presenta el producto, ordena el recorrido clínico y mantiene el contenido en español e inglés.
 
 ## Arquitectura
 
@@ -60,6 +61,6 @@ Los servicios se comunican mediante contratos gRPC definidos en protobuf y manti
 
 ## Resultados y estado
 
-NeuraClinic está en producción y mantiene una landing pública en `neuraclinic.app`. El producto incluye agenda, gestión de pacientes, expediente, notas, evaluaciones y exportaciones. No se publican métricas de negocio ni datos clínicos reales; las imágenes de la galería son demostraciones con información ficticia.
+NeuraClinic está en producción en `neuraclinic.app`. La aplicación incluye agenda, gestión de pacientes, expediente, notas, evaluaciones y exportaciones. Las capturas de este caso provienen de un entorno local que intercepta la API con respuestas ficticias; no se publican datos clínicos reales ni métricas de negocio.
 
 El siguiente paso es seguir trabajando en observabilidad y automatización operativa, pero esas capacidades todavía no forman parte de lo que presento aquí como terminado.

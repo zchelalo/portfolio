@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import Icon from '@/components/ui/Icon.astro'
-import { getDictionary, homePath } from '@/i18n/ui'
+import { getDictionary } from '@/i18n/ui'
 
 const locale = 'es'
 const dict = getDictionary(locale)
@@ -10,37 +10,52 @@ const dict = getDictionary(locale)
 <BaseLayout
   locale={locale}
   title={dict.meta.notFoundTitle}
-  description="La página solicitada no existe."
+  description={dict.notFound.lead}
   canonicalPath="/404.html"
   noindex
   languageHref="/en/"
 >
-  <section class="section not-found">
-    <div class="container">
-      <p class="not-found__code">404</p>
+  <section class="not-found">
+    <div class="container not-found__inner">
+      <p class="not-found__code">{dict.notFound.code}</p>
       <h1>{dict.notFound.title}</h1>
       <p>{dict.notFound.lead}</p>
-      <p lang="en">This page does not exist either. You can go back to the English home page.</p>
-      <div class="hero-actions" style="justify-content: center;">
-        <a class="button button--primary" href={homePath('es')}>
+
+      <div class="not-found__actions">
+        <a class="button button--primary" href="/es/">
           {dict.notFound.home}
-          <Icon name="arrow-right" size={17} />
+          <Icon name="arrow-right" size={16} />
         </a>
-        <a class="button button--ghost" href={homePath('en')} hreflang="en" lang="en">
-          English home
+        <a class="button button--ghost" href="/en/" hreflang="en" lang="en">
+          {dict.notFound.enHome}
         </a>
+      </div>
+
+      <div class="not-found__english" lang="en">
+        <h2>{dict.notFound.enTitle}</h2>
+        <p>{dict.notFound.enLead}</p>
       </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .not-found :global(.hero-actions) {
-    margin-top: 0;
+  .not-found__inner {
+    max-width: 34rem;
   }
 
-  .not-found p[lang='en'] {
-    margin-top: -0.6rem;
+  .not-found__english {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .not-found__english h2 {
+    font-size: 1rem;
+  }
+
+  .not-found__english p {
+    margin-top: 0.35rem;
     font-size: 0.9rem;
   }
 </style>

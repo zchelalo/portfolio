@@ -5,7 +5,15 @@ export type EducationEntry = {
   degree: Localized
   start: number
   end: number
-  note?: Localized
+}
+
+export type CertificationEntry = {
+  name: string
+  issuer: string
+  /** ISO date, verified against the public credential on 2026-12-01. */
+  issued: string
+  expires: string
+  href: string
 }
 
 export const education: EducationEntry[] = [
@@ -28,3 +36,23 @@ export const education: EducationEntry[] = [
     end: 2021,
   },
 ]
+
+export const certifications: CertificationEntry[] = [
+  {
+    name: 'AWS Certified Cloud Practitioner',
+    issuer: 'Amazon Web Services',
+    issued: '2025-07-15',
+    expires: '2028-07-15',
+    href: 'https://www.credly.com/badges/64a93635-8011-48a2-9394-341902de61c2/public_url',
+  },
+]
+
+/** Formats an ISO date as a month and year in the page locale. */
+export function formatMonth(iso: string, locale: 'es' | 'en'): string {
+  const [year, month] = iso.split('-').map(Number)
+  const months = {
+    es: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
+    en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+  }
+  return `${months[locale][month - 1]} ${year}`
+}

@@ -1,0 +1,63 @@
+---
+import SectionHeading from '@/components/ui/SectionHeading.astro'
+import Icon from '@/components/ui/Icon.astro'
+import ProjectFeature from '@/components/projects/ProjectFeature.astro'
+import ProjectPreview from '@/components/projects/ProjectPreview.astro'
+import type { ProjectEntry } from '@/lib/projects'
+import { heroImages } from '@/data/galleries'
+import { getDictionary, projectsPath, type Locale } from '@/i18n/ui'
+
+type Props = {
+  locale: Locale
+  projects: ProjectEntry[]
+}
+
+const { locale, projects } = Astro.props
+const dict = getDictionary(locale)
+const [featured, ...rest] = projects
+---
+
+<section class="section" id="projects">
+  <div class="container">
+    <SectionHeading title={dict.sections.workTitle} lead={dict.sections.workLead}>
+      <a class="link-arrow" href={projectsPath(locale)}>
+        {dict.project.allProjects}
+        <Icon name="arrow-right" size={15} />
+      </a>
+    </SectionHeading>
+
+    {featured && (
+      <ProjectFeature
+        entry={featured}
+        locale={locale}
+        image={heroImages[featured.data.project]}
+      />
+    )}
+
+    <div class="work-grid">
+      {rest.map((project) => (
+        <ProjectPreview
+          entry={project}
+          locale={locale}
+          image={heroImages[project.data.project]}
+          terminal={project.data.project === 'chaoslab'}
+        />
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.5rem);
+    margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
+  }
+
+  @media (max-width: 1023px) {
+    .work-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

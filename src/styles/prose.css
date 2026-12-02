@@ -1,0 +1,123 @@
+/*
+ * Long-form reading styles for rendered case studies. Global on purpose:
+ * the Markdown output is not owned by the page component's scoped styles.
+ */
+.prose {
+  max-width: var(--reading);
+  color: var(--text-soft);
+  font-size: 1.02rem;
+  line-height: 1.72;
+}
+
+.prose > * + * {
+  margin-top: 1rem;
+}
+
+.prose h2 {
+  margin-top: 2.6rem;
+  padding-top: 0.35rem;
+  color: var(--text);
+  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+}
+
+.prose h2:first-child {
+  margin-top: 0;
+}
+
+.prose h3 {
+  margin-top: 1.7rem;
+  color: var(--text);
+  font-size: 1.08rem;
+}
+
+.prose ul {
+  display: grid;
+  gap: 0.55rem;
+  padding-left: 0;
+}
+
+.prose li {
+  position: relative;
+  padding-left: 1.15rem;
+}
+
+.prose li::before {
+  content: '';
+  position: absolute;
+  top: 0.72em;
+  left: 0;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.prose strong {
+  color: var(--text);
+}
+
+.prose code {
+  padding: 0.05em 0.3em;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+
+.prose pre {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  overflow-x: auto;
+}
+
+.prose pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0.86rem;
+}
+
+.prose a {
+  color: var(--accent);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.prose th,
+.prose td {
+  padding: 0.5rem 0.65rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  color: var(--text);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.prose blockquote {
+  padding-left: 1rem;
+  border-left: 2px solid var(--line-strong);
+  color: var(--muted);
+}
+
+.prose figcaption {
+  margin-top: 0.45rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}

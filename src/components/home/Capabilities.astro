@@ -1,0 +1,174 @@
+---
+import SectionHeading from '@/components/ui/SectionHeading.astro'
+import Icon from '@/components/ui/Icon.astro'
+import { interests, skillGroups } from '@/data/skills'
+import { getDictionary, projectPath, type Locale } from '@/i18n/ui'
+
+type Props = {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const dict = getDictionary(locale)
+
+const icons = {
+  languages: 'code',
+  backend: 'database',
+  frontend: 'layers',
+  infrastructure: 'server',
+  quality: 'check',
+} as const
+
+const primary = skillGroups.filter((group) =>
+  ['backend', 'infrastructure'].includes(group.id),
+)
+const secondary = skillGroups.filter(
+  (group) => !['backend', 'infrastructure'].includes(group.id),
+)
+---
+
+<section class="section" id="capabilities">
+  <div class="container">
+    <SectionHeading
+      title={dict.sections.capabilitiesTitle}
+      lead={dict.sections.capabilitiesLead}
+    />
+
+    <div class="toolbox">
+      {primary.map((group) => (
+        <article class="tool tool--primary">
+          <h3>
+            <Icon name={icons[group.id as keyof typeof icons]} size={18} />
+            {group.title[locale]}
+          </h3>
+          <ul class="tool__items">
+            {group.items.map((item) => <li>{item}</li>)}
+          </ul>
+        </article>
+      ))}
+
+      {secondary.map((group) => (
+        <article class="tool">
+          <h3>
+            <Icon name={icons[group.id as keyof typeof icons]} size={16} />
+            {group.title[locale]}
+          </h3>
+          <ul class="tool__items">
+            {group.items.map((item) => <li>{item}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+
+    <p class="interests">
+      {interests[locale]}
+      <a class="interests__link" href={projectPath(locale, 'chaoslab')}>
+        {locale === 'es' ? 'Ver ChaosLab' : 'View ChaosLab'}
+        <Icon name="arrow-right" size={14} />
+      </a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .toolbox {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  .tool {
+    grid-column: span 2;
+    padding: 1rem 1.1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .tool--primary {
+    grid-column: span 3;
+    padding: 1.15rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+
+  .tool h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.98rem;
+  }
+
+  .tool h3 :global(svg) {
+    color: var(--accent);
+  }
+
+  .tool--primary h3 {
+    font-size: 1.05rem;
+  }
+
+  .tool__items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.7rem;
+    margin-top: 0.65rem;
+    color: var(--text-soft);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+
+  .tool__items li:not(:last-child)::after {
+    content: ',';
+  }
+
+  .interests {
+    max-width: 48rem;
+    margin-top: 1.6rem;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .interests__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-left: 0.35rem;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+    white-space: nowrap;
+  }
+
+  .interests__link:hover {
+    color: var(--accent-strong);
+  }
+
+  @media (max-width: 900px) {
+    .toolbox {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tool,
+    .tool--primary {
+      grid-column: span 1;
+    }
+
+    .tool--primary {
+      border: 1px solid var(--line);
+    }
+
+    .tool:nth-child(5) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .toolbox {
+      grid-template-columns: 1fr;
+    }
+
+    .tool:nth-child(5) {
+      grid-column: auto;
+    }
+  }
+</style>

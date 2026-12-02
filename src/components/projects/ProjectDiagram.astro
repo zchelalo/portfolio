@@ -1,0 +1,84 @@
+---
+import ProjectFigure from './ProjectFigure.astro'
+import NeuraclinicArchitecture from './figures/NeuraclinicArchitecture.astro'
+import ComledgeAccessFlow from './figures/ComledgeAccessFlow.astro'
+import CestiaPurchaseFlow from './figures/CestiaPurchaseFlow.astro'
+import ChaoslabPipeline from './figures/ChaoslabPipeline.astro'
+import type { Locale } from '@/i18n/ui'
+
+type Props = {
+  project: string
+  locale: Locale
+}
+
+const { project, locale } = Astro.props
+
+const captions = {
+  neuraclinic: {
+    es: {
+      title: 'Arquitectura y flujo de adjuntos',
+      caption:
+        'Los servicios se comunican por gRPC y mantienen bases independientes. Los eventos de dominio salen por outbox y llegan a RabbitMQ; no son llamadas síncronas.',
+    },
+    en: {
+      title: 'Architecture and attachment flow',
+      caption:
+        'Services communicate over gRPC and keep independent databases. Domain events leave through the outbox and reach RabbitMQ; they are not synchronous calls.',
+    },
+  },
+  comledge: {
+    es: {
+      title: 'Permisos y ciclo de vida',
+      caption:
+        'La consulta SQL propone candidatos y pagina por cursor; la comprobación de la aplicación resuelve la precedencia y descarta falsos positivos antes de devolver la página.',
+    },
+    en: {
+      title: 'Permissions and lifecycle',
+      caption:
+        'The SQL query proposes candidates and paginates by cursor; the application checker resolves precedence and removes false positives before returning the page.',
+    },
+  },
+  cestia: {
+    es: {
+      title: 'Compra, reintento y conflicto',
+      caption:
+        'La clave de idempotencia y la versión esperada se validan dentro de la transacción que escribe la compra y la actividad.',
+    },
+    en: {
+      title: 'Purchase, retry and conflict',
+      caption:
+        'The idempotency key and the expected version are validated inside the transaction that writes the purchase and the activity entry.',
+    },
+  },
+  chaoslab: {
+    es: {
+      title: 'Ruta de ejecución',
+      caption:
+        'La CLI ejecuta solicitudes concurrentes con un pool acotado y clasifica el resultado. La ruta secuencial permanece en la capa de carga como referencia; `Total Elapsed Time` suma duraciones, no tiempo de pared.',
+    },
+    en: {
+      title: 'Execution path',
+      caption:
+        'The CLI runs concurrent requests with a bounded pool and classifies the result. The sequential route remains in the load layer as a reference; `Total Elapsed Time` sums durations, not wall-clock time.',
+    },
+  },
+} as const
+
+const copy = captions[project as keyof typeof captions]
+
+const diagram = {
+  neuraclinic: NeuraclinicArchitecture,
+  comledge: ComledgeAccessFlow,
+  cestia: CestiaPurchaseFlow,
+  chaoslab: ChaoslabPipeline,
+}[project]
+
+const selected = copy?.[locale]
+const Diagram = diagram
+---
+
+{selected && Diagram && (
+  <ProjectFigure title={selected.title} caption={selected.caption}>
+    <Diagram locale={locale} />
+  </ProjectFigure>
+)}

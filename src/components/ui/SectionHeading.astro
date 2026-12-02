@@ -1,17 +1,17 @@
 ---
 type Props = {
-  eyebrow: string
   title: string
+  eyebrow?: string
   lead?: string
   id?: string
 }
 
-const { eyebrow, title, lead, id } = Astro.props
+const { title, eyebrow, lead, id } = Astro.props
 ---
 
-<div class="section-heading reveal" id={id}>
+<div class="section-heading" id={id}>
   <div class="section-heading__body">
-    <p class="eyebrow">{eyebrow}</p>
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
     <h2>{title}</h2>
     {lead && <p>{lead}</p>}
   </div>

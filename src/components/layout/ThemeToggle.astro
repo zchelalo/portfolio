@@ -13,13 +13,13 @@ const dict = getDictionary(locale)
 
 <button
   type="button"
-  class="icon-button theme-toggle"
+  class="theme-toggle"
   data-theme-toggle
   aria-label={dict.a11y.theme}
   title={dict.a11y.theme}
 >
-  <span class="theme-icon theme-icon--moon"><Icon name="moon" size={18} /></span>
-  <span class="theme-icon theme-icon--sun"><Icon name="sun" size={18} /></span>
+  <span class="theme-icon theme-icon--moon"><Icon name="moon" size={17} /></span>
+  <span class="theme-icon theme-icon--sun"><Icon name="sun" size={17} /></span>
 </button>
 
 <script>
@@ -50,6 +50,20 @@ const dict = getDictionary(locale)
 </script>
 
 <style>
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radius-sm);
+    color: var(--text-soft);
+  }
+
+  .theme-toggle:hover {
+    color: var(--accent);
+  }
+
   .theme-icon {
     display: inline-flex;
   }
@@ -64,5 +78,17 @@ const dict = getDictionary(locale)
 
   :global([data-theme='dark']) .theme-icon--sun {
     display: inline-flex;
+  }
+
+  /* Without JavaScript the control cannot change anything, so it is hidden. */
+  :global(html:not([data-js])) .theme-toggle {
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+    .theme-toggle {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
   }
 </style>

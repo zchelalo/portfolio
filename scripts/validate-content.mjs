@@ -7,25 +7,6 @@ const errors = []
 const warnings = []
 const entries = []
 
-const requiredHeadings = {
-  es: [
-    '## Contexto',
-    '## Problema',
-    '## Enfoque',
-    '## Arquitectura',
-    '## Decisiones',
-    '## Resultados y estado',
-  ],
-  en: [
-    '## Context',
-    '## Problem',
-    '## Approach',
-    '## Architecture',
-    '## Decisions',
-    '## Outcomes and status',
-  ],
-}
-
 const bannedPublicStrings = [
   'change-me',
   'admin@example.com',
@@ -33,6 +14,9 @@ const bannedPublicStrings = [
   '[VERIFY',
   'Lorem ipsum',
 ]
+
+// The owner asked that private employer names stay off the public site.
+const bannedOrgNames = ['COEN', 'NGX Networks', 'Under Apps Systems']
 
 const files = (await readdir(contentDirectory))
   .filter((file) => file.endsWith('.md'))
@@ -60,24 +44,35 @@ for (const file of files) {
   const project = value('project')
   const locale = value('locale')
   const order = Number(value('order'))
+  const hook = value('hook')
 
   if (!project) errors.push(`${file}: missing project identifier.`)
   if (!['es', 'en'].includes(locale)) errors.push(`${file}: invalid locale "${locale}".`)
   if (!Number.isInteger(order) || order < 1) errors.push(`${file}: invalid order.`)
+  if (hook.length < 8) {
+    errors.push(`${file}: missing or too short "hook" frontmatter.`)
+  }
 
   if (project && locale) {
     entries.push({ file, project, locale, order })
   }
 
-  for (const heading of requiredHeadings[locale] ?? []) {
-    if (!body.includes(heading)) {
-      errors.push(`${file}: missing required section "${heading}".`)
-    }
+  // Case studies may choose their own narrative, but they need enough
+  // substance beyond the hero: at least five second-level sections.
+  const sectionCount = body.split('\n').filter((line) => line.startsWith('## ')).length
+  if (sectionCount < 5) {
+    errors.push(`${file}: expected at least five "## " sections, found ${sectionCount}.`)
   }
 
   for (const banned of bannedPublicStrings) {
     if (raw.includes(banned)) {
       errors.push(`${file}: contains forbidden public string "${banned}".`)
+    }
+  }
+
+  for (const org of bannedOrgNames) {
+    if (raw.includes(org)) {
+      errors.push(`${file}: private employer name "${org}" must stay out of public content.`)
     }
   }
 
@@ -88,8 +83,7 @@ for (const file of files) {
   }
 
   if (project === 'cestia') {
-    const expected =
-      locale === 'es' ? 'no calcula deudas' : 'does not calculate debts'
+    const expected = locale === 'es' ? 'no calcula deudas' : 'does not calculate debts'
     if (!body.toLowerCase().includes(expected)) {
       errors.push(`${file}: Cestia must explicitly exclude debt calculations.`)
     }

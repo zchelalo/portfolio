@@ -1,0 +1,143 @@
+---
+import type { Locale } from '@/i18n/ui'
+
+type Props = {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+
+const copy = {
+  es: {
+    aria: 'Resolución de permisos y ciclo de vida del artículo',
+    searchTitle: 'Búsqueda con permisos',
+    steps: [
+      'La petición llega autenticada; la interfaz no decide el acceso.',
+      'Las reglas globales, de tipo y de nivel se cargan una vez por petición.',
+      'La consulta SQL filtra candidatos visibles y pagina por cursor.',
+      'La comprobación de la aplicación resuelve la precedencia y descarta falsos positivos.',
+    ],
+    lifecycleTitle: 'Versiones y publicación',
+    lifecycle: ['Borrador editable', 'Publicado e inmutable', 'Nuevo borrador', 'Archivado'],
+    note: 'Publicar no es editar: la versión publicada y el borrador son estados distintos. Un deny en un ámbito más específico prevalece.',
+  },
+  en: {
+    aria: 'Permission resolution and article lifecycle',
+    searchTitle: 'Permission-aware search',
+    steps: [
+      'The request arrives authenticated; the interface is not the access boundary.',
+      'Global, type and level rules load once per request.',
+      'The SQL query filters visible candidates and paginates by cursor.',
+      'The application checker resolves precedence and removes false positives.',
+    ],
+    lifecycleTitle: 'Versions and publishing',
+    lifecycle: ['Editable draft', 'Published and immutable', 'New draft', 'Archived'],
+    note: 'Publishing is not editing: the published version and the draft are distinct states. A deny at a more specific scope wins.',
+  },
+}
+
+const t = copy[locale]
+---
+
+<div class="diagram" role="group" aria-label={t.aria}>
+  <p class="diagram__title">{t.searchTitle}</p>
+  <ol class="steps">
+    {t.steps.map((step, index) => (
+      <li>
+        <span class="steps__index" aria-hidden="true">{index + 1}</span>
+        <span>{step}</span>
+      </li>
+    ))}
+  </ol>
+
+  <p class="diagram__title diagram__title--lifecycle">{t.lifecycleTitle}</p>
+  <ol class="lifecycle">
+    {t.lifecycle.map((stage, index) => (
+      <li class="lifecycle__stage">
+        <span>{stage}</span>
+        {index < t.lifecycle.length - 1 && <span class="lifecycle__arrow" aria-hidden="true">→</span>}
+      </li>
+    ))}
+  </ol>
+
+  <p class="diagram__note">{t.note}</p>
+</div>
+
+<style>
+  .diagram {
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .diagram__title {
+    color: var(--text);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .diagram__title--lifecycle {
+    margin-top: 0.5rem;
+  }
+
+  .steps {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .steps li {
+    display: flex;
+    gap: 0.5rem;
+    color: var(--text-soft);
+    font-size: 0.82rem;
+  }
+
+  .steps__index {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 1.15rem;
+    height: 1.15rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--accent-contrast);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+  }
+
+  .lifecycle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .lifecycle__stage {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .lifecycle__stage span:first-child {
+    padding: 0.3rem 0.55rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text-soft);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+  }
+
+  .lifecycle__arrow {
+    color: var(--muted);
+  }
+
+  .diagram__note {
+    margin-top: 0.45rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.78rem;
+  }
+</style>

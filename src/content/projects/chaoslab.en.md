@@ -2,10 +2,11 @@
 project: chaoslab
 locale: en
 title: ChaosLab
-summary: A Go CLI that generates HTTP load against local services and makes concurrency, limits and cancellation observable.
+summary: A Go CLI for exploring local HTTP load, concurrency and execution limits.
+hook: Worker pool and Go testing
 role: Personal project
 period: '2026 — Present'
-status: Evolving
+status: Working
 order: 4
 featured: false
 stack:
@@ -14,17 +15,17 @@ stack:
   - Concurrency
   - Testing
 highlights:
-  - A sequential baseline to measure before optimizing.
+  - A bounded worker pool, configurable with `-workers` and capped at the request count.
   - An HTTP client with a timeout, response limit and redirects disabled.
   - A deliberate restriction to `127.0.0.1` and at most 20 requests.
-  - A roadmap for what is not available yet.
+  - The sequential route kept as a reference for comparison.
 ---
 
 ## Context
 
 ChaosLab is a personal lab for learning Go concurrency by building an HTTP load tool. The goal is not to compete with a commercial load tester, but to understand the full request lifecycle, resource limits and cancellation decisions that are often hidden behind an interface.
 
-The project grows in levels: a measurable sequential baseline first, then bounded concurrency, cancellation and metrics. A local fault-injection proxy and a TUI are later extensions, not MVP requirements.
+The project grows in levels: a measurable sequential baseline first, then bounded concurrency, cancellation and metrics. The CLI now runs the load with a worker pool; context cancellation, percentiles, a local fault-injection proxy and a TUI are later extensions.
 
 ## Problem
 
@@ -34,31 +35,30 @@ I also needed a clear safety boundary. Generating traffic against third-party se
 
 ## Approach
 
-The first version performs sequential requests and classifies results. That baseline makes any future optimization comparable to an understandable reference. Concurrent generation exists in the internal layer with `sync.WaitGroup`, but I have not exposed it in the CLI yet, so it is not an available option.
+The CLI runs concurrent requests with a bounded worker pool. `-workers` sets the pool size (3 by default), and the generator caps it at the request count, so it never creates more goroutines than needed. The sequential route remains in the load layer as a reference, but the CLI uses the concurrent path.
 
 Safety and measurement were designed before speed: URL validation, body limits and timeouts belong to the HTTP client; result classification belongs to the load domain.
 
 ## Architecture
 
-The implementation uses the Go standard library. `cmd/main.go` parses `-url` and `-requests`, builds the client and generator, runs the load and prints a summary. `internal/httpclient` encapsulates the transport; `internal/load` contains execution and classification.
+The implementation uses the Go standard library. `cmd/main.go` parses `-url`, `-requests` and `-workers`, builds the client and generator, runs `GenerateLoadConcurrent` and prints a summary. `internal/httpclient` encapsulates the transport; `internal/load` contains execution, classification and the sequential reference route; `internal/workerpool` implements the bounded pool with `sync.WaitGroup`.
 
-The client sets a two-second timeout, caps body reads at 1 MB and disables redirects so it cannot follow a URL outside the authorized destination. The generator validates the `http` scheme, a `127.0.0.1` host and a request count between 1 and 20.
+The client sets a two-second timeout, caps body reads at 1 MB and disables redirects so it cannot follow a URL outside the authorized destination. The generator validates the `http` scheme, a `127.0.0.1` host, a request count between 1 and 20, and caps the pool at the request count.
 
 ## Decisions
 
-- **Measure before optimizing.** Sequential execution is the baseline. Without it, comparing concurrency would be only an impression.
+- **Measure before optimizing.** The sequential route remains available as the baseline. Without it, comparing concurrency would be only an impression.
 - **Visible limits.** The request maximum and response size are part of the contract, not internal details.
 - **Fail explicitly.** An invalid URL, a disallowed scheme or an external host is rejected before any traffic is sent.
 - **Useful classification.** The summary distinguishes successful responses, unsuccessful HTTP responses, request failures and incomplete responses caused by reads or size.
-- **Aggregate time, not wall time.** `Total Elapsed Time` sums individual durations. It must not be read as the total duration of a concurrent run.
+- **Bounded concurrency.** A fixed pool avoids spawning one uncontrolled goroutine per request; its size is set with `-workers` and never exceeds the request count.
+- **Aggregate time, not wall time.** `Total Elapsed Time` sums individual durations. With concurrent requests, that sum can exceed the wall-clock duration of the run.
 - **Interface after correctness.** The TUI and proxy wait until the core is correct and testable.
 
 ## Outcomes and status
 
-**Available today:** a CLI with `-url` and `-requests`, sequential execution, a bounded HTTP client and a classified summary.
+**Available today:** a CLI with `-url`, `-requests` and `-workers`, concurrent execution with a bounded worker pool, a bounded HTTP client and a classified summary.
 
-**Implemented internally:** concurrent generation with `WaitGroup`, not yet exposed as a CLI option.
-
-**Conceptual:** a configurable worker pool, context cancellation, percentiles, a fault-injection proxy and a TUI. The terminal on this page is an output illustration, not a real measurement.
+**Conceptual:** context cancellation, percentiles, a fault-injection proxy and a TUI. The terminal on this page is an output illustration, not a real measurement.
 
 The roadmap stays separate from what the CLI already does. The repository's public visibility is not confirmed yet, so I do not link it here.

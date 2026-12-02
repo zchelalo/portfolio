@@ -39,10 +39,23 @@ test('skip link targets the main region', async ({ page }) => {
 test('reduced motion keeps all content visible', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/es/')
-  const hidden = await page.locator('.reveal').evaluateAll((elements) =>
+  const hidden = await page.locator('#projects, #experience, #capabilities').evaluateAll((elements) =>
     elements.filter((element) => getComputedStyle(element).opacity === '0').length,
   )
   expect(hidden).toBe(0)
+})
+
+test('essential sections keep sufficient heading order', async ({ page }) => {
+  await page.goto('/es/')
+  const levels = await page.locator('h1, h2, h3').evaluateAll((elements) =>
+    elements.map((element) => Number(element.tagName.slice(1))),
+  )
+  expect(levels[0]).toBe(1)
+  let previous = 1
+  for (const level of levels) {
+    expect(level - previous).toBeLessThanOrEqual(1)
+    previous = level
+  }
 })
 
 test('SEO endpoints and alternate links are present', async ({ page, request }) => {
@@ -54,6 +67,10 @@ test('SEO endpoints and alternate links are present', async ({ page, request }) 
   await expect(page.locator('link[hreflang="en"]')).toHaveAttribute(
     'href',
     'https://chelalo.me/en/projects/neuraclinic/',
+  )
+  await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute(
+    'href',
+    'https://chelalo.me/es/projects/neuraclinic/',
   )
 
   const sitemap = await request.get('/sitemap.xml')
@@ -77,6 +94,28 @@ test('SEO endpoints and alternate links are present', async ({ page, request }) 
   }
 })
 
+test('every published hreflang points to an existing page', async ({ page, request }) => {
+  for (const path of pages) {
+    await page.goto(path)
+    const hrefs = await page
+      .locator('link[rel="alternate"][hreflang]')
+      .evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''))
+    for (const href of hrefs) {
+      const response = await request.get(new URL(href).pathname)
+      expect(response.status(), `${path} → ${href}`).toBe(200)
+    }
+  }
+})
+
+test('404 page is bilingual, noindex and usable', async ({ page }) => {
+  const response = await page.goto('/es/no-existe/')
+  expect(response?.status()).toBe(404)
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Esta página no existe.')
+  await expect(page.locator('[lang="en"]').filter({ hasText: 'This page does not exist.' })).toBeVisible()
+  await expect(page.locator('a[href="/en/"]').last()).toBeVisible()
+})
+
 test('home structured data exposes only the public country', async ({ page }) => {
   await page.goto('/es/')
   const data = await page.locator('script[type="application/ld+json"]').first().textContent()
@@ -96,6 +135,7 @@ test('built case studies only link to public destinations', async ({ request }) 
     'neuraclinic.app',
     'github.com',
     'www.linkedin.com',
+    'www.credly.com',
   ])
 
   for (const path of pages) {

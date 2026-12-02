@@ -1,5 +1,4 @@
 ---
-import Icon from '@/components/ui/Icon.astro'
 import { getDictionary, homePath, type Locale } from '@/i18n/ui'
 import { site } from '@/data/site'
 
@@ -14,30 +13,66 @@ const year = new Date().getFullYear()
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p>© {year} {site.name}. {dict.footer.rights}</p>
-    <nav aria-label={dict.nav.home}>
-      <a href={`${homePath(locale)}#projects`}>{dict.nav.work}</a>
-      <a href={`${homePath(locale)}#experience`}>{dict.nav.experience}</a>
-      <a href={`mailto:${site.email}`}>{dict.contact.email}</a>
-      <a href={site.links.github} rel="me noopener noreferrer" target="_blank">
-        GitHub
-      </a>
-      <a href="#top">
-        {dict.footer.backToTop}
-        <Icon name="arrow-right" size={13} />
-      </a>
+    <p class="footer-inner__brand">
+      <a href={homePath(locale)}>chelalo<span aria-hidden="true">_</span></a>
+      <span>© {year} {site.name}</span>
+    </p>
+    <nav aria-label={dict.footer.navigation}>
+      <a href={site.links.github} rel="me noopener noreferrer" target="_blank">GitHub</a>
+      <a href={site.links.linkedin} rel="me noopener noreferrer" target="_blank">LinkedIn</a>
+      <a href="#top">{dict.footer.backToTop}</a>
     </nav>
   </div>
 </footer>
 
 <style>
-  .site-footer a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.2rem;
+  .site-footer {
+    padding-block: 1.5rem 1.75rem;
+    border-top: 1px solid var(--line);
   }
 
-  .site-footer a[href='#top'] svg {
-    transform: rotate(-90deg);
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  .footer-inner__brand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+  }
+
+  .footer-inner__brand a {
+    color: var(--text);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .footer-inner__brand a span {
+    color: var(--accent);
+  }
+
+  .footer-inner nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.1rem;
+  }
+
+  .footer-inner a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.75rem;
+    text-decoration: none;
+  }
+
+  .footer-inner a:hover {
+    color: var(--accent);
+    text-decoration: underline;
   }
 </style>

@@ -1,0 +1,116 @@
+---
+import SectionHeading from '@/components/ui/SectionHeading.astro'
+import Icon from '@/components/ui/Icon.astro'
+import { certifications, education, formatMonth } from '@/data/education'
+import { getDictionary, type Locale } from '@/i18n/ui'
+
+type Props = {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const dict = getDictionary(locale)
+---
+
+<section class="section" id="education">
+  <div class="container">
+    <SectionHeading title={dict.sections.educationTitle} />
+
+    <ul class="education-list">
+      {education.map((item) => (
+        <li>
+          <p class="meta meta--mono education-list__date">{item.start} — {item.end}</p>
+          <h3>{item.degree[locale]}</h3>
+          <p class="education-list__org">{item.institution}</p>
+        </li>
+      ))}
+    </ul>
+
+    {certifications.map((certification) => (
+      <div class="certification">
+        <span class="certification__icon" aria-hidden="true">
+          <Icon name="check" size={18} />
+        </span>
+        <div>
+          <h3>
+            <a href={certification.href} rel="noopener noreferrer" target="_blank">
+              {certification.name}
+              <Icon name="arrow-up-right" size={14} />
+            </a>
+          </h3>
+          <p class="education-list__org">
+            {certification.issuer} · {formatMonth(certification.issued, locale)}
+            {' — '}
+            {formatMonth(certification.expires, locale)}
+          </p>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .education-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 2.5rem;
+    padding-bottom: 1.4rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .education-list__date {
+    margin-bottom: 0.2rem;
+  }
+
+  h3 {
+    margin-top: 0.15rem;
+    font-size: 1.08rem;
+  }
+
+  .education-list__org {
+    margin-top: 0.2rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+
+  .certification {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    margin-top: 1.3rem;
+    padding: 0.95rem 1.05rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+
+  .certification__icon {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .certification a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    text-decoration: none;
+  }
+
+  .certification a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  @media (max-width: 700px) {
+    .education-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

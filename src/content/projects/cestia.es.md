@@ -2,7 +2,8 @@
 project: cestia
 locale: es
 title: Cestia
-summary: Aplicación para registrar compras y gastos personales o compartidos, con listas, grupos, invitaciones e historial de aportaciones reales.
+summary: Aplicación para registrar compras y gastos personales o compartidos, con listas, grupos e historial.
+hook: Idempotencia y control de versiones
 role: Backend y producto
 period: '2026 — Actualidad'
 status: En producción

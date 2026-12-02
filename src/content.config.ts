@@ -9,6 +9,7 @@ const projects = defineCollection({
     locale: z.enum(['es', 'en']),
     title: z.string().min(2),
     summary: z.string().min(40),
+    hook: z.string().min(8),
     role: z.string().min(2),
     period: z.string().min(4),
     status: z.string().min(2),

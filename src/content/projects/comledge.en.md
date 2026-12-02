@@ -2,7 +2,8 @@
 project: comledge
 locale: en
 title: Comledge
-summary: An enterprise knowledge platform with versioned articles, publishing, private attachments and permission-aware search.
+summary: A knowledge base with versioned articles, search and article-level access control.
+hook: ACL-aware search and versioning
 role: Backend and product
 period: '2026 — Present'
 status: Private project

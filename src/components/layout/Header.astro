@@ -9,6 +9,7 @@ import {
   type Locale,
 } from '@/i18n/ui'
 import { site } from '@/data/site'
+import '@/styles/header.css'
 
 type Props = {
   locale: Locale
@@ -21,8 +22,9 @@ const other = alternateLocale(locale)
 const path = Astro.url.pathname
 const targetLanguageHref = languageHref ?? swapLocale(path, other)
 
+const onProjects = path.includes('/projects')
 const navItems = [
-  { href: `${homePath(locale)}#projects`, label: dict.nav.work },
+  { href: `${homePath(locale)}#projects`, label: dict.nav.work, current: onProjects },
   { href: `${homePath(locale)}#experience`, label: dict.nav.experience },
   { href: `${homePath(locale)}#capabilities`, label: dict.nav.capabilities },
   { href: `${homePath(locale)}#contact`, label: dict.nav.contact },
@@ -31,23 +33,21 @@ const navItems = [
 
 <header class="site-header" data-site-header>
   <div class="container header-inner">
-    <a class="brand" href={homePath(locale)}>
-      chelalo
+    <a class="brand" href={homePath(locale)} aria-label="chelalo">
+      chelalo<span class="brand-cursor" aria-hidden="true">_</span>
     </a>
 
     <nav class="nav-desktop" aria-label={dict.nav.home}>
       {navItems.map((item) => (
-        <a href={item.href}>{item.label}</a>
+        <a href={item.href} aria-current={item.current ? 'true' : undefined}>
+          {item.label}
+        </a>
       ))}
     </nav>
 
     <div class="header-actions">
-      <a
-        class="button button--ghost button--small cv-link"
-        href={site.cv[locale]}
-        type="application/pdf"
-      >
-        <Icon name="download" size={15} />
+      <a class="cv-link" href={site.cv[locale]} type="application/pdf">
+        <Icon name="download" size={14} />
         {dict.nav.cv}
       </a>
       <ThemeToggle locale={locale} />
@@ -69,11 +69,11 @@ const navItems = [
           {navItems.map((item) => (
             <a href={item.href}>
               {item.label}
-              <Icon name="arrow-right" size={16} />
+              <Icon name="arrow-right" size={15} />
             </a>
           ))}
-          <a class="button button--primary" href={site.cv[locale]}>
-            <Icon name="download" size={16} />
+          <a class="mobile-nav__cv" href={site.cv[locale]}>
+            <Icon name="download" size={15} />
             {dict.nav.cv}
           </a>
         </nav>
@@ -85,42 +85,31 @@ const navItems = [
 <script>
   const header = document.querySelector<HTMLElement>('[data-site-header]')
   const menu = document.querySelector<HTMLDetailsElement>('[data-mobile-nav]')
+  const summary = menu?.querySelector('summary')
 
   const updateHeader = () => {
-    header?.setAttribute('data-scrolled', String(window.scrollY > 12))
+    header?.setAttribute('data-scrolled', String(window.scrollY > 8))
   }
 
   updateHeader()
   window.addEventListener('scroll', updateHeader, { passive: true })
 
+  const closeMenu = (restoreFocus: boolean) => {
+    if (!menu?.open) return
+    menu.removeAttribute('open')
+    if (restoreFocus) summary?.focus()
+  }
+
   menu?.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => menu.removeAttribute('open'))
+    link.addEventListener('click', () => closeMenu(false))
   })
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') menu?.removeAttribute('open')
+    if (event.key !== 'Escape') return
+    closeMenu(true)
+  })
+
+  document.addEventListener('click', (event) => {
+    if (menu?.open && !menu.contains(event.target as Node)) closeMenu(false)
   })
 </script>
-
-<style>
-  .cv-link {
-    gap: 0.4rem;
-  }
-
-  @media (max-width: 900px) {
-    .cv-link {
-      display: none;
-    }
-  }
-
-  @media (max-width: 520px) {
-    .header-actions {
-      gap: 0.3rem;
-    }
-
-    .lang-switch {
-      min-width: 2.4rem;
-      padding-inline: 0.35rem;
-    }
-  }
-</style>

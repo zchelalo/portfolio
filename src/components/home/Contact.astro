@@ -1,0 +1,103 @@
+---
+import SectionHeading from '@/components/ui/SectionHeading.astro'
+import Icon from '@/components/ui/Icon.astro'
+import { site } from '@/data/site'
+import { getDictionary, type Locale } from '@/i18n/ui'
+
+type Props = {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const dict = getDictionary(locale)
+---
+
+<section class="section" id="contact">
+  <div class="container">
+    <div class="contact">
+      <SectionHeading title={dict.sections.contactTitle} lead={dict.sections.contactLead} />
+
+      <a class="contact__email" href={`mailto:${site.email}`}>
+        {site.email}
+        <Icon name="arrow-up-right" size={20} />
+      </a>
+
+      <ul class="contact__links">
+        <li>
+          <a href={site.links.github} rel="me noopener noreferrer" target="_blank">
+            <Icon name="github" size={16} />
+            GitHub
+          </a>
+        </li>
+        <li>
+          <a href={site.links.linkedin} rel="me noopener noreferrer" target="_blank">
+            <Icon name="linkedin" size={16} />
+            LinkedIn
+          </a>
+        </li>
+        <li>
+          <a href={site.cv[locale]} type="application/pdf">
+            <Icon name="download" size={16} />
+            {dict.contact.cv}
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    background: var(--surface);
+  }
+
+  .contact :global(.section-heading) {
+    margin-bottom: 0.75rem;
+  }
+
+  .contact__email {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.85rem;
+    color: var(--accent);
+    font-size: clamp(1rem, 2.4vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    overflow-wrap: break-word;
+  }
+
+  .contact__email:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+
+  .contact__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: 0.9rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .contact__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2rem;
+    color: var(--text-soft);
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+
+  .contact__links a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+</style>

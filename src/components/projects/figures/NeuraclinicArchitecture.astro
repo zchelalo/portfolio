@@ -1,0 +1,274 @@
+---
+import type { Locale } from '@/i18n/ui'
+
+type Props = {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+
+const copy = {
+  es: {
+    aria: 'Arquitectura de NeuraClinic y flujo de adjuntos',
+    request: 'Solicitud',
+    app: 'Aplicación React',
+    gateway: 'Gateway Go',
+    sync: 'gRPC',
+    services: 'Servicios y persistencia',
+    serviceNotes: {
+      auth: 'PostgreSQL',
+      records: 'PostgreSQL',
+      files: 'PostgreSQL + objetos S3',
+      notify: 'Consumidor de eventos',
+    },
+    events: 'Eventos de dominio',
+    publishers: 'Expediente · Archivos · Auth',
+    relay: 'Outbox + relay',
+    broker: 'RabbitMQ',
+    consumer: 'Notificaciones',
+    flowTitle: 'Alta de adjunto',
+    steps: [
+      'El cliente pide una URL prefirmada.',
+      'El servicio guarda metadatos y reserva la carga.',
+      'El objeto se sube a S3 y se confirma.',
+      'La confirmación entra al outbox y un relay la publica.',
+    ],
+    note: 'Si un paso falla después de reservar la carga, la compensación marca el adjunto como abandonado.',
+  },
+  en: {
+    aria: 'NeuraClinic architecture and attachment flow',
+    request: 'Request',
+    app: 'React app',
+    gateway: 'Go gateway',
+    sync: 'gRPC',
+    services: 'Services and persistence',
+    serviceNotes: {
+      auth: 'PostgreSQL',
+      records: 'PostgreSQL',
+      files: 'PostgreSQL + S3 objects',
+      notify: 'Event consumer',
+    },
+    events: 'Domain events',
+    publishers: 'Records · Files · Auth',
+    relay: 'Outbox + relay',
+    broker: 'RabbitMQ',
+    consumer: 'Notifications',
+    flowTitle: 'Attachment upload',
+    steps: [
+      'The client requests a pre-signed URL.',
+      'The service writes metadata and reserves the upload.',
+      'The object is uploaded to S3 and confirmed.',
+      'The confirmation enters the outbox and a relay publishes it.',
+    ],
+    note: 'If a later step fails after reserving the upload, the compensation marks the attachment as abandoned.',
+  },
+}
+
+const t = copy[locale]
+const services = [
+  { name: 'Auth', note: t.serviceNotes.auth },
+  { name: locale === 'es' ? 'Expediente' : 'Records', note: t.serviceNotes.records },
+  { name: locale === 'es' ? 'Archivos' : 'Files', note: t.serviceNotes.files },
+  { name: locale === 'es' ? 'Notificaciones' : 'Notifications', note: t.serviceNotes.notify },
+]
+---
+
+<div class="diagram" role="group" aria-label={t.aria}>
+  <div class="band">
+    <p class="band__label">{t.request}</p>
+    <div class="row">
+      <span class="box box--client">{t.app}</span>
+      <span class="arrow" aria-hidden="true">→</span>
+      <span class="box box--edge">{t.gateway}</span>
+    </div>
+  </div>
+
+  <p class="band__connector" aria-hidden="true">↓ {t.sync}</p>
+
+  <div class="band">
+    <p class="band__label">{t.services}</p>
+    <div class="services">
+      {services.map((service) => (
+        <div class="service">
+          <strong>{service.name}</strong>
+          <span>{service.note}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <p class="band__connector" aria-hidden="true">↓</p>
+
+  <div class="band">
+    <p class="band__label">{t.events}</p>
+    <div class="events">
+      <span class="box">{t.publishers}</span>
+      <span class="arrow" aria-hidden="true">→</span>
+      <span class="box box--event">{t.relay}</span>
+      <span class="arrow" aria-hidden="true">→</span>
+      <span class="box box--event">{t.broker}</span>
+      <span class="arrow" aria-hidden="true">→</span>
+      <span class="box">{t.consumer}</span>
+    </div>
+  </div>
+
+  <div class="flow">
+    <p class="flow__title">{t.flowTitle}</p>
+    <ol>
+      {t.steps.map((step, index) => (
+        <li>
+          <span class="flow__index" aria-hidden="true">{index + 1}</span>
+          <span>{step}</span>
+        </li>
+      ))}
+    </ol>
+    <p class="flow__note">{t.note}</p>
+  </div>
+</div>
+
+<style>
+  .diagram {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .band {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .band__label {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .row,
+  .events {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .services {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .service {
+    display: grid;
+    gap: 0.1rem;
+    padding: 0.45rem 0.55rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+  }
+
+  .service strong {
+    color: var(--text);
+    font-size: 0.8rem;
+  }
+
+  .service span {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    line-height: 1.4;
+  }
+
+  .box {
+    padding: 0.35rem 0.55rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text-soft);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .box--client {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .box--edge {
+    border-width: 2px;
+    font-weight: 700;
+  }
+
+  .box--event {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--text);
+  }
+
+  .arrow {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .band__connector {
+    margin: 0;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+  }
+
+  .flow {
+    margin-top: 0.6rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .flow__title {
+    color: var(--text);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .flow ol {
+    display: grid;
+    gap: 0.35rem;
+    margin-top: 0.55rem;
+  }
+
+  .flow li {
+    display: flex;
+    gap: 0.5rem;
+    color: var(--text-soft);
+    font-size: 0.82rem;
+  }
+
+  .flow__index {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 1.15rem;
+    height: 1.15rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--accent-contrast);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+  }
+
+  .flow__note {
+    margin-top: 0.6rem;
+    color: var(--muted);
+    font-size: 0.78rem;
+  }
+
+  @media (max-width: 800px) {
+    .services {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

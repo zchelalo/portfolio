@@ -2,7 +2,8 @@
 project: cestia
 locale: en
 title: Cestia
-summary: An app for recording personal and shared purchases, with lists, groups, invitations and a history of real contributions.
+summary: An app for tracking personal and shared purchases, with lists, groups and activity history.
+hook: Idempotency and version checks
 role: Backend and product
 period: '2026 — Present'
 status: In production

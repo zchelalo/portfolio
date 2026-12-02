@@ -2,7 +2,8 @@
 project: neuraclinic
 locale: en
 title: NeuraClinic
-summary: A SaaS for independent psychologists that brings scheduling, clinical records, notes, assessments and reports into one workflow.
+summary: A platform for independent psychologists, bringing scheduling, clinical records, notes and assessments together.
+hook: gRPC services, outbox and files
 role: Product engineering
 period: '2026 — Present'
 status: In production
@@ -28,7 +29,7 @@ links:
 
 ## Context
 
-NeuraClinic is a SaaS product for independent psychologists. It connects scheduling, patients, clinical records, notes, psychological assessments, files and reports in a single workflow. The public landing is in production, and the application separates platform administration from clinical work.
+NeuraClinic is a SaaS product for independent psychologists. It connects scheduling, patients, clinical records, notes, psychological assessments, files and reports in a single workflow. It is in production and separates platform administration from clinical work.
 
 ## Problem
 
@@ -40,7 +41,7 @@ The challenge was not just adding screens. The product needed a reliable model f
 
 I treated the patient record as the product's central unit. Scheduling prepares the session, notes document what happened, assessments add follow-up, and reports share information without rebuilding the case from scratch.
 
-The work covered the clinical and administrative frontend, backend service integration, authentication and authorization flows, file management and exports. I also worked on the public landing in Astro: it presents the product, explains the clinical flow and keeps the content in Spanish and English. Every screenshot in this case was generated with fictional demonstration data.
+The work covered the clinical and administrative frontend, backend service integration, authentication and authorization flows, file management and exports. I also worked on the public landing in Astro: it presents the product, explains the clinical flow and keeps the content in Spanish and English.
 
 ## Architecture
 
@@ -60,6 +61,6 @@ Services communicate through protobuf-defined gRPC contracts and keep independen
 
 ## Outcomes and status
 
-NeuraClinic is in production with a public landing at `neuraclinic.app`. The product includes scheduling, patient management, records, notes, assessments and exports. No business metrics or real clinical data are published; the gallery images are demonstrations with fictional information.
+NeuraClinic is in production at `neuraclinic.app`. The application includes scheduling, patient management, records, notes, assessments and exports. The screenshots in this case come from a local environment that intercepts the API with fictional responses; no real clinical data or business metrics are published.
 
 The next step is to keep working on observability and operational automation, but those capabilities are not part of what I present here as finished.
