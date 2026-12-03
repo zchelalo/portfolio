@@ -16,11 +16,22 @@ for (const locale of locales) {
     await expect(page.locator('.entry').first()).toContainText(
       locale.code === 'es' ? 'Líder Técnico' : 'Technical Lead',
     )
-    await expect(page.locator('.entry__points li')).toHaveCount(10)
+    await expect(page.locator('.entry__points li')).toHaveCount(12)
+    await expect(page.locator('.entry').nth(0).locator('.entry__points li')).toHaveCount(6)
+    await expect(page.locator('.entry').nth(1).locator('.entry__points li')).toHaveCount(3)
+    await expect(page.locator('.entry').nth(2).locator('.entry__points li')).toHaveCount(3)
     await expect(page.locator('body')).not.toContainText(/Mi aportación|My contribution/)
     await expect(page.locator('body')).not.toContainText(/\b3\+\b/)
     await expect(page.locator('body')).toContainText(locale.code === 'es' ? 'México' : 'Mexico')
-    await expect(page.locator('.hero-stack li')).toHaveText(['Go', 'AWS', 'PostgreSQL'])
+    await expect(page.locator('.hero-stack li')).toHaveText([
+      'Go',
+      'TypeScript',
+      'PostgreSQL',
+      'AWS',
+    ])
+    await expect(page.locator('.hero-lead')).not.toContainText(
+      /Go|TypeScript|PostgreSQL|AWS/,
+    )
     await expect(page.locator('.nav-desktop a').first()).toHaveAttribute(
       'href',
       `/${locale.code}/#projects`,

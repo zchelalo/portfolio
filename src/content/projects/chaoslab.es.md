@@ -41,18 +41,19 @@ La seguridad y la medición se diseñaron antes que la velocidad: validación de
 
 ## Arquitectura
 
-La implementación usa la biblioteca estándar de Go. `cmd/main.go` parsea `-url`, `-requests` y `-workers`, construye el cliente y el generador, ejecuta `GenerateLoadConcurrent` y muestra un resumen. `internal/httpclient` encapsula el transporte; `internal/load` contiene la ejecución, la clasificación y la ruta secuencial de referencia; `internal/workerpool` implementa el pool acotado con `sync.WaitGroup`.
+La implementación usa la biblioteca estándar de Go. `cmd/main.go` parsea `-url`, `-requests` y `-workers`, construye el cliente y el generador, ejecuta `GenerateLoadConcurrent` y muestra un resumen. `internal/httpclient` encapsula el transporte; `internal/load` contiene la ejecución, la clasificación y la ruta secuencial; `internal/workerpool` implementa el pool acotado con `sync.WaitGroup`.
 
-El cliente configura un timeout de dos segundos, limita la lectura del cuerpo a 1 MB y deshabilita redirects para no seguir una URL fuera del destino autorizado. El generador valida que el esquema sea `http`, que el host sea `127.0.0.1`, que el número de solicitudes esté entre 1 y 20 y que el pool no supere el total de solicitudes.
+El cliente configura un timeout de dos segundos, deshabilita redirects y puede leer el cuerpo con un límite de 1 MB. La CLI actual ejecuta la ruta concurrente sin medir el cuerpo, así que el límite de lectura no se ejerce en esa ejecución; la categoría de respuestas incompletas queda para cuando se mide el cuerpo. El generador valida el esquema `http`, el host `127.0.0.1`, entre 1 y 20 solicitudes y limita el pool al total de solicitudes.
 
 ## Decisiones
 
 - **Medir antes de optimizar.** La ejecución secuencial sigue disponible como línea base. Sin ella, comparar la concurrencia sería solo una impresión.
 - **Límites visibles.** El máximo de solicitudes y el tamaño de respuesta son parte del contrato, no detalles internos.
 - **Fallar de forma explícita.** Una URL inválida, un esquema no permitido o un host externo se rechazan antes de enviar tráfico.
-- **Clasificación útil.** El resumen distingue respuestas exitosas, HTTP no exitosas, fallos de solicitud y respuestas incompletas por lectura o tamaño.
+- **Clasificación útil.** El resumen separa respuestas exitosas, HTTP no exitosas y fallos de solicitud. La categoría de respuestas incompletas solo puede aparecer cuando la ejecución lee el cuerpo.
 - **Concurrencia acotada.** Un pool fijo evita lanzar una goroutine por solicitud sin control; el tamaño se configura con `-workers` y nunca supera el total de solicitudes.
 - **Tiempo agregado, no tiempo de pared.** `Total Elapsed Time` suma las duraciones individuales. Con solicitudes concurrentes, esa suma puede superar el tiempo de pared de la ejecución.
+- **Pruebas con checkpoints.** Las pruebas del pool usan `testing/synctest` para bloquear tareas y contar cuántas arrancaron antes de liberarlas. El límite se comprueba con ese conteo; `synctest.Wait()` por sí solo no demuestra el tope.
 - **Interfaz después de la corrección.** La TUI y el proxy quedan fuera hasta que el núcleo sea correcto y testeable.
 
 ## Resultados y estado

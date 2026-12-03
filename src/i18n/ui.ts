@@ -13,7 +13,7 @@ const es = {
   meta: {
     homeTitle: 'Eduardo Saavedra — Ingeniero de software',
     homeDescription:
-      'Eduardo Saavedra, ingeniero de software enfocado en backend. Trabajo con Go, AWS y PostgreSQL, además de frontend, móvil e infraestructura. Casos de estudio de NeuraClinic, Comledge, Cestia y ChaosLab.',
+      'Eduardo Saavedra, ingeniero de software enfocado en backend, APIs e infraestructura. Proyectos con Go, TypeScript, PostgreSQL y AWS.',
     projectsTitle: 'Proyectos — Eduardo Saavedra',
     projectsDescription:
       'Casos de estudio sobre backend, datos, permisos, consistencia y pruebas.',
@@ -39,7 +39,7 @@ const es = {
   hero: {
     role: 'Ingeniero de software',
     roleFocus: 'Backend',
-    lead: 'Trabajo con Go, AWS y PostgreSQL. Desarrollo servicios backend y también interfaces web y aplicaciones móviles cuando el proyecto lo necesita. Me interesan la infraestructura, la automatización y CI/CD.',
+    lead: 'Desarrollo servicios backend, APIs y aplicaciones web. Me interesan los sistemas distribuidos, la concurrencia, las bases de datos y la automatización de infraestructura. También desarrollo aplicaciones móviles cuando el proyecto lo requiere.',
     note: 'México · Abierto a propuestas de empleo o trabajo independiente',
     ctaProjects: 'Ver proyectos',
     ctaCv: 'Descargar CV',
@@ -52,7 +52,7 @@ const es = {
     workLead: 'Aplicaciones y herramientas que he construido.',
     experienceTitle: 'Experiencia',
     capabilitiesTitle: 'Tecnologías e intereses',
-    capabilitiesLead: 'Dónde aparece cada herramienta en mi trabajo.',
+    capabilitiesLead: 'Herramientas que uso en mis proyectos y en mi trabajo.',
     educationTitle: 'Formación y certificaciones',
     contactTitle: 'Contacto',
     contactLead: 'Si quieres hablar sobre una oportunidad o un proyecto, puedes escribirme.',
@@ -112,7 +112,7 @@ const en: typeof es = {
   meta: {
     homeTitle: 'Eduardo Saavedra — Software Engineer',
     homeDescription:
-      'Eduardo Saavedra, a software engineer focused on backend development. I work with Go, AWS and PostgreSQL, and with frontend, mobile and infrastructure. Case studies for NeuraClinic, Comledge, Cestia and ChaosLab.',
+      'Eduardo Saavedra, a software engineer focused on backend services, APIs, and infrastructure. Projects using Go, TypeScript, PostgreSQL, and AWS.',
     projectsTitle: 'Projects — Eduardo Saavedra',
     projectsDescription:
       'Case studies on backend, data, permissions, consistency and testing.',
@@ -138,7 +138,7 @@ const en: typeof es = {
   hero: {
     role: 'Software Engineer',
     roleFocus: 'Backend',
-    lead: 'I work with Go, AWS and PostgreSQL. I build backend services, as well as web and mobile applications when a project calls for them. I am interested in infrastructure, automation and CI/CD.',
+    lead: "I build backend services, APIs, and web applications. I'm interested in distributed systems, concurrency, databases, and infrastructure automation. I also build mobile applications when a project calls for them.",
     note: 'Mexico · Open to job opportunities and freelance work',
     ctaProjects: 'View projects',
     ctaCv: 'Download resume',
@@ -151,7 +151,7 @@ const en: typeof es = {
     workLead: 'Applications and tools I have built.',
     experienceTitle: 'Experience',
     capabilitiesTitle: 'Technologies and interests',
-    capabilitiesLead: 'Where each tool shows up in my work.',
+    capabilitiesLead: 'Tools I use in my projects and professional work.',
     educationTitle: 'Education and certifications',
     contactTitle: 'Contact',
     contactLead: "If you'd like to discuss an opportunity or a project, feel free to email me.",

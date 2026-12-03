@@ -138,6 +138,8 @@ test('built case studies only link to public destinations', async ({ request }) 
     'www.credly.com',
   ])
 
+  const allowedGithubPaths = new Set(['/zchelalo', '/zchelalo/comledge', '/zchelalo/cestia'])
+
   for (const path of pages) {
     const response = await request.get(path)
     const html = await response.text()
@@ -147,7 +149,10 @@ test('built case studies only link to public destinations', async ({ request }) 
       const url = new URL(href)
       expect(allowedHosts.has(url.hostname), `${path} links to ${url.hostname}`).toBe(true)
       if (url.hostname === 'github.com') {
-        expect(url.pathname, `${path} links to a non-profile GitHub page`).toBe('/zchelalo')
+        expect(
+          allowedGithubPaths.has(url.pathname),
+          `${path} links to an unapproved GitHub page`,
+        ).toBe(true)
       }
     }
   }

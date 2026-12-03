@@ -43,16 +43,17 @@ Safety and measurement were designed before speed: URL validation, body limits a
 
 The implementation uses the Go standard library. `cmd/main.go` parses `-url`, `-requests` and `-workers`, builds the client and generator, runs `GenerateLoadConcurrent` and prints a summary. `internal/httpclient` encapsulates the transport; `internal/load` contains execution, classification and the sequential reference route; `internal/workerpool` implements the bounded pool with `sync.WaitGroup`.
 
-The client sets a two-second timeout, caps body reads at 1 MB and disables redirects so it cannot follow a URL outside the authorized destination. The generator validates the `http` scheme, a `127.0.0.1` host, a request count between 1 and 20, and caps the pool at the request count.
+The client sets a two-second timeout, disables redirects and can read the body with a 1 MB limit. The current CLI runs the concurrent path without measuring the body, so that read limit is not exercised in this run; the incomplete-response category applies when the body is measured. The generator validates the `http` scheme, a `127.0.0.1` host, a request count between 1 and 20, and caps the pool at the request count.
 
 ## Decisions
 
 - **Measure before optimizing.** The sequential route remains available as the baseline. Without it, comparing concurrency would be only an impression.
 - **Visible limits.** The request maximum and response size are part of the contract, not internal details.
 - **Fail explicitly.** An invalid URL, a disallowed scheme or an external host is rejected before any traffic is sent.
-- **Useful classification.** The summary distinguishes successful responses, unsuccessful HTTP responses, request failures and incomplete responses caused by reads or size.
+- **Useful classification.** The summary separates successful responses, unsuccessful HTTP responses and request failures. The incomplete-response category can only appear when the run reads the body.
 - **Bounded concurrency.** A fixed pool avoids spawning one uncontrolled goroutine per request; its size is set with `-workers` and never exceeds the request count.
 - **Aggregate time, not wall time.** `Total Elapsed Time` sums individual durations. With concurrent requests, that sum can exceed the wall-clock duration of the run.
+- **Tests with checkpoints.** The pool tests use `testing/synctest` to block tasks and count how many started before releasing them. The bound is checked with that count; `synctest.Wait()` alone does not prove the limit.
 - **Interface after correctness.** The TUI and proxy wait until the core is correct and testable.
 
 ## Outcomes and status

@@ -25,6 +25,9 @@ links:
   - label: Application
     href: https://cestia.chelalo.me
     kind: live
+  - label: Source code
+    href: https://github.com/zchelalo/cestia
+    kind: source
 ---
 
 ## Context
@@ -45,15 +48,17 @@ The model revolves around lists and items. A personal list can belong to a group
 
 Purchases can be corrected or reversed without erasing the trail. That decision forces every operation to be treated as an auditable event rather than a simple row update.
 
+There are two different problems here. A retry is the same operation sent again, for example after losing the response; an idempotency key lets the API return the stored result without recording the purchase twice. A version conflict is a different operation based on stale data: if two people edit the same item, the second one sends the previous version and receives a conflict instead of overwriting. The examples are illustrative.
+
 ## Architecture
 
-Cestia is an Nx monorepo with a Go API and a React and TypeScript SPA. PostgreSQL holds the model and sqlc generates the queries. Production runs on Lightsail with PostgreSQL on an attached disk, S3 backups, SES email and deployments through GitHub Actions with OIDC.
+Cestia is an Nx monorepo with a Go API and a React and TypeScript SPA. PostgreSQL holds the model and sqlc generates the queries. Production runs on Lightsail with PostgreSQL on an attached disk, S3 backups, SES email and deployments through GitHub Actions with OIDC. The code is available on GitHub.
 
 ## Decisions
 
 - **Explicit money domain.** I validate and normalize prices before storing them; arbitrary strings are never treated as money.
-- **Idempotency.** Recording, correcting or reversing a purchase requires an idempotency key, preventing duplicates when a client retries.
-- **Version checks.** Each operation verifies the item's expected version and returns a conflict if it changed, instead of overwriting recent work.
+- **Idempotency.** Recording, correcting or reversing a purchase requires a key. The key is stored with the operation, the resource and a fingerprint of the payload inside the same transaction. An identical retry can return the stored response; a key reused with different data returns a conflict. The idempotency window is 30 days.
+- **Version checks.** Recording a purchase checks the item's version; correcting or reversing checks the purchase's version. If it does not match, the operation returns a conflict instead of overwriting recent work.
 - **History as part of the model.** Actions are recorded as activity with actor, context and payload. Traceability is not reconstructed later.
 - **No balances.** There is no debt table or settlement calculation. History shows contributions, not obligations.
 - **Desktop and mobile tests.** Playwright walks through sign-up, email verification, purchases and groups in both layouts.

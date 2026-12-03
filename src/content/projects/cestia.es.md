@@ -25,6 +25,9 @@ links:
   - label: Aplicación
     href: https://cestia.chelalo.me
     kind: live
+  - label: Código fuente
+    href: https://github.com/zchelalo/cestia
+    kind: source
 ---
 
 ## Contexto
@@ -45,15 +48,17 @@ El modelo gira alrededor de listas y artículos. Una lista personal puede perten
 
 Las compras pueden corregirse o revertirse sin borrar el rastro. Esa decisión obliga a tratar cada operación como un evento auditable, no como una simple actualización de una fila.
 
+Hay dos problemas distintos. Un reintento es la misma operación enviada otra vez, por ejemplo después de perder la respuesta; una clave de idempotencia permite devolver el resultado guardado sin duplicar la compra. Un conflicto de versión es una operación distinta basada en datos viejos: si dos personas editan el mismo artículo, la segunda envía la versión anterior y recibe un conflicto en lugar de sobrescribir. Los ejemplos son ilustrativos.
+
 ## Arquitectura
 
-Cestia es un monorepo Nx con una API en Go y una SPA en React con TypeScript. PostgreSQL guarda el modelo y sqlc genera las consultas. En producción corre en Lightsail, con PostgreSQL en un disco adjunto, respaldos en S3, correo mediante SES y despliegues con GitHub Actions y OIDC.
+Cestia es un monorepo Nx con una API en Go y una SPA en React con TypeScript. PostgreSQL guarda el modelo y sqlc genera las consultas. En producción corre en Lightsail, con PostgreSQL en un disco adjunto, respaldos en S3, correo mediante SES y despliegues con GitHub Actions y OIDC. El código está disponible en GitHub.
 
 ## Decisiones
 
 - **Importes con dominio explícito.** Valido y normalizo el precio antes de guardarlo; no acepto cadenas arbitrarias como si fueran dinero.
-- **Idempotencia.** Registrar, corregir o revertir una compra requiere una clave de idempotencia, lo que evita duplicados cuando el cliente reintenta.
-- **Control de versión.** Cada operación verifica la versión esperada del artículo y devuelve un conflicto si cambió, en lugar de sobrescribir cambios recientes.
+- **Idempotencia.** Registrar, corregir o revertir una compra requiere una clave. La clave se guarda con la operación, el recurso y una huella del payload dentro de la misma transacción. Un reintento idéntico puede recuperar la respuesta almacenada; una clave reutilizada con otros datos devuelve conflicto. La ventana de idempotencia es de 30 días.
+- **Control de versión.** Al registrar una compra se comprueba la versión del artículo; al corregir o revertir, la de la compra. Si no coincide, la operación devuelve un conflicto en lugar de sobrescribir cambios recientes.
 - **Historial como parte del modelo.** Las acciones quedan registradas en actividad, con actor, contexto y payload. La trazabilidad no se reconstruye después.
 - **Sin balances.** No existe una tabla de deudas ni un cálculo de liquidaciones. El historial muestra aportaciones, no obligaciones.
 - **Pruebas en desktop y móvil.** Recorro con Playwright el registro, la verificación por correo, las compras y los grupos en ambos formatos.
