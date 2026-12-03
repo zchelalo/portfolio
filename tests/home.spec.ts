@@ -115,19 +115,25 @@ test('portrait is tilted at rest and straightens on hover', async ({ page }, tes
 
 test('experience line starts at the first marker', async ({ page }) => {
   await page.goto('/es/')
-  const gap = await page.evaluate(() => {
+  const geometry = await page.evaluate(() => {
     const wrap = document.querySelector('.timeline-wrap') as HTMLElement | null
     const first = document.querySelector('.entry:first-child') as HTMLElement | null
-    if (!wrap || !first) return Number.POSITIVE_INFINITY
+    if (!wrap || !first) return { vertical: Number.POSITIVE_INFINITY, horizontal: Infinity }
     const wrapRect = wrap.getBoundingClientRect()
     const firstRect = first.getBoundingClientRect()
     const dot = getComputedStyle(first, '::before')
     const track = getComputedStyle(wrap, '::before')
-    const dotCenter = firstRect.top + parseFloat(dot.top) + parseFloat(dot.height) / 2
+    const dotCenterY = firstRect.top + parseFloat(dot.top) + parseFloat(dot.height) / 2
     const trackTop = wrapRect.top + parseFloat(track.top)
-    return Math.abs(dotCenter - trackTop)
+    const dotCenterX = firstRect.left + parseFloat(dot.left) + parseFloat(dot.width) / 2
+    const trackCenterX = wrapRect.left + parseFloat(track.left) + parseFloat(track.width) / 2
+    return {
+      vertical: Math.abs(dotCenterY - trackTop),
+      horizontal: Math.abs(dotCenterX - trackCenterX),
+    }
   })
-  expect(gap).toBeLessThanOrEqual(1)
+  expect(geometry.vertical).toBeLessThanOrEqual(0.25)
+  expect(geometry.horizontal).toBeLessThanOrEqual(0.25)
 })
 
 test('experience line paints as the page scrolls', async ({ page }) => {
