@@ -70,7 +70,7 @@ estado; los títulos y el orden pueden adaptarse a cada proyecto.
 - Pares ES/EN completos y orden único.
 - Presencia de `hook` y de al menos cinco secciones.
 - Ausencia de cadenas internas prohibidas y de nombres de empresas privadas.
-- Comledge sin URLs públicas de despliegue o código.
+- Comledge solo con su repositorio público; sin URL de despliegue.
 - Cestia sin cálculo de deudas.
 - ChaosLab con separación entre funciones disponibles y conceptuales.
 
@@ -109,10 +109,10 @@ No hay sección de artículos mientras no exista una pieza revisada y publicada.
 ## Privacidad
 
 - No se publican datos clínicos, clientes, usuarios, secretos, endpoints internos ni repositorios privados.
-- Comledge no incluye enlace de despliegue ni de código.
+- Comledge no incluye enlace de despliegue; solo su repositorio público.
 - NeuraClinic y Comledge usan datos ficticios o de ejemplo.
 - Cestia usa capturas de un entorno local con datos ficticios, no de producción.
-- COEN no expone nombres de clientes ni proyectos internos.
+- El empleador actual no expone nombres de clientes ni proyectos internos.
 
 ## Despliegue
 

@@ -14,6 +14,12 @@ actualizar a la vez `scripts/validate-content.mjs`.
 ## Puesto actual
 
 Periodo confirmado: diciembre de 2025 — actualidad. Cargo confirmado: Líder Técnico.
+Equipo actual: cuatro personas; llegó a seis. Apoyo temporal a la organización y las prácticas
+de Scrum de un equipo de diseño de seis personas.
+
+Stack confirmado: C# y React en la mayoría de los proyectos; Go y React en algunos; Nx en
+herramientas internas como Comledge. También forma parte del puesto la migración a Go y React
+de un producto de control de asistencia que ya se vende a otras empresas.
 
 Hechos publicados, confirmados como entregados o aplicados:
 
@@ -22,11 +28,18 @@ Hechos publicados, confirmados como entregados o aplicados:
 - Scripts y orden de ejecución para la persona encargada de los despliegues.
 - Orientación al equipo para mejorar su trabajo con Claude, adaptando prácticas del flujo
   con OpenCode.
+- Corrección de procedimientos almacenados antiguos: de varias horas a unos minutos con los
+  mismos datos y filtros.
+- Normalización de secciones de contabilidad y facturación para reducir duplicación.
+- Entrega en equipo de un flujo de firma documental con aceptación/rechazo y autorizaciones,
+  además de ECO y BOM.
+- Implementación de un flujo dinámico de procesos industriales con inspección de calidad y
+  retrabajo.
+- Migración en curso de un producto de control de asistencia a Go y React.
 
-No se publica la propuesta de CI/CD como entregada: todavía no tiene avance.
-
-No se publican nombres de clientes, proyectos internos, repositorios privados, URLs
-administrativas ni cifras financieras.
+No se publica la propuesta de CI/CD como entregada: todavía no tiene avance. No se publican
+nombres de clientes ni detalles de los repositorios privados de firma y procesos industriales.
+Tampoco proyectos internos, URLs administrativas ni cifras financieras.
 
 ## Disponibilidad
 
@@ -62,6 +75,10 @@ Fechas confirmadas: las del portafolio anterior.
   limitado al número de solicitudes. `go test ./...` pasa en el checkout local. La ruta
   secuencial permanece en la capa de carga como referencia.
 - Artículos: no hay primera pieza revisada. No habilitar la sección ni la navegación.
+- Comledge: el propietario autorizó el 2 de diciembre de 2026 enlazar su repositorio público
+  (`https://github.com/zchelalo/comledge`) como código fuente. No hay URL de despliegue.
+  El repositorio de Cestia también es público (`https://github.com/zchelalo/cestia`); su
+  enlace de aplicación se mantiene.
 
 ## Decisiones visuales V3
 

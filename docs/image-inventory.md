@@ -50,6 +50,6 @@
 - Las capturas de Comledge provienen de un stack local aislado con PostgreSQL, MinIO y artículos de ejemplo creados para la revisión.
 - Las capturas de Cestia se generaron contra un stack local aislado, con correo en Mailpit y datos ficticios; no son capturas de producción.
 - No hay capturas de ChaosLab; la terminal es una ilustración de salida.
-- Comledge no incluye enlace de despliegue ni repositorio.
+- Comledge no incluye enlace de despliegue; su repositorio público sí puede enlazarse.
 - Antes de publicar, revisar píxeles, metadatos y texto visible de cada imagen.
 - Las capturas originales no se guardan en el repositorio.

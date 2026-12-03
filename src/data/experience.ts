@@ -33,47 +33,61 @@ export const experience: ExperienceEntry[] = [
     id: 'current',
     org: { es: 'Software empresarial', en: 'Enterprise software' },
     context: {
-      es: 'Liderazgo técnico de una línea de producto interno.',
-      en: 'Technical leadership for an internal product line.',
+      es: 'Liderazgo técnico de una línea de producto interno. C# y React en la mayoría de los proyectos; Go y React en algunos, y Nx en herramientas internas como Comledge.',
+      en: 'Technical leadership for an internal product line. C# and React in most projects; Go and React in some, and Nx in internal tools such as Comledge.',
     },
     role: { es: 'Líder Técnico', en: 'Technical Lead' },
     start: '2025-12',
     end: null,
     summary: {
-      es: 'Lidero técnicamente la entrega de software empresarial y trabajo en las prácticas que la sostienen: documentación, orden del repositorio, preparación de despliegues y uso responsable de IA en el desarrollo.',
-      en: 'I lead technical delivery for enterprise software and work on the practices that sustain it: documentation, repository order, deployment preparation and responsible use of AI in development.',
+      es: 'Dirijo un equipo de cuatro personas, que llegó a seis, y coordino la entrega técnica de software empresarial. Durante un periodo apoyé la organización y las prácticas de Scrum de un equipo de diseño de seis personas.',
+      en: 'I lead a team of four people, which grew to six, and coordinate technical delivery for enterprise software. For a period, I also supported the organization and Scrum practices of a six-person design team.',
     },
     highlights: [
       {
-        title: { es: 'Documentación con contexto', en: 'Documentation with context' },
+        title: { es: 'Rendimiento SQL', en: 'SQL performance' },
         body: {
-          es: 'Definí formatos de comentarios y documentación de tareas para que cada cambio llegue con el contexto necesario para revisarlo, probarlo y mantenerlo.',
-          en: 'I defined comment formats and task documentation so every change arrives with the context needed to review, test and maintain it.',
+          es: 'Corregí procedimientos almacenados antiguos que tardaban varias horas y pasaron a unos minutos con los mismos datos y filtros.',
+          en: 'I fixed legacy stored procedures that took several hours and reduced them to minutes with the same data and filters.',
         },
       },
       {
-        title: { es: 'Un flujo de Git para el equipo', en: 'A Git workflow for the team' },
+        title: { es: 'Contabilidad y facturación', en: 'Accounting and billing' },
         body: {
-          es: 'Implementé un flujo de ramas y convenciones para mantener el orden del repositorio y facilitar el trabajo en equipo.',
-          en: 'I implemented a branch workflow and conventions to keep the repository organized and make teamwork easier.',
+          es: 'Normalicé secciones de ambos módulos para reducir duplicación de información y ordenar los datos que consumen las consultas.',
+          en: 'I normalized sections of both modules to reduce duplicated information and organize the data used by queries.',
         },
       },
       {
-        title: { es: 'Entregas reproducibles', en: 'Reproducible deliveries' },
+        title: { es: 'Firma documental y ECO/BOM', en: 'Document signing and ECO/BOM' },
         body: {
-          es: 'Preparé scripts y el orden de ejecución de funcionalidades y modificaciones para la persona encargada de los despliegues, reduciendo pasos ambiguos en la entrega.',
-          en: 'I prepared scripts and the execution order for features and changes for the person responsible for deployments, reducing ambiguous steps in delivery.',
+          es: 'El equipo entregó un flujo para solicitar firmas, aceptar o rechazar documentos y gestionar autorizaciones, además de órdenes de cambio de ingeniería (ECO) y listas de materiales (BOM).',
+          en: 'The team delivered a flow to request signatures, accept or reject documents and manage authorizations, plus engineering change orders (ECOs) and bills of materials (BOMs).',
         },
       },
       {
-        title: { es: 'IA aplicada al desarrollo', en: 'AI applied to development' },
+        title: { es: 'Procesos industriales y calidad', en: 'Industrial processes and quality' },
         body: {
-          es: 'Orienté al equipo para mejorar su trabajo con Claude, compartiendo prácticas de mi flujo con OpenCode que pudieran adaptar a sus propias herramientas.',
-          en: 'I guided the team to improve their work with Claude, sharing practices from my OpenCode workflow that they could adapt to their own tools.',
+          es: 'Implementé un flujo dinámico para etapas como galvanizado, pintura y lijado, con inspección de calidad y decisión de aprobar o enviar a retrabajo.',
+          en: 'I implemented a dynamic flow for stages such as galvanizing, painting and sanding, with quality inspection and a decision to approve or send back for rework.',
+        },
+      },
+      {
+        title: { es: 'Migración a Go y React', en: 'Migration to Go and React' },
+        body: {
+          es: 'Estoy migrando a Go y React un producto de control de asistencia que ya se vende a otras empresas.',
+          en: 'I am migrating an attendance product that is already sold to other companies to Go and React.',
+        },
+      },
+      {
+        title: { es: 'Entrega al equipo interno', en: 'Internal delivery' },
+        body: {
+          es: 'Mejoramos el flujo de Git, la documentación en código y la entrega de tareas para facilitar los despliegues del personal interno; también compartí prácticas de Claude y OpenCode con el equipo.',
+          en: 'We improved the Git workflow, in-code documentation and task handoff to make deployments easier for internal staff; I also shared Claude and OpenCode practices with the team.',
         },
       },
     ],
-    stack: ['Git', 'Documentation', 'AI workflows'],
+    stack: ['C#', 'React', 'Go', 'SQL', 'Nx', 'Git'],
   },
   {
     id: 'monitoring',
@@ -86,29 +100,29 @@ export const experience: ExperienceEntry[] = [
     start: '2025-02',
     end: '2025-05',
     summary: {
-      es: 'Diseñé y desarrollé herramientas de monitoreo e integración, además de un portal móvil multiplataforma para clientes.',
-      en: 'I designed and built monitoring and integration tools, along with a cross-platform mobile client portal.',
+      es: 'Desarrollé herramientas para monitorear servidores, integrar servicios externos y ofrecer un portal móvil a clientes.',
+      en: 'I built tools for server monitoring, third-party integrations, and a mobile client portal.',
     },
     highlights: [
       {
         title: { es: 'Monitoreo de servidores', en: 'Server monitoring' },
         body: {
-          es: 'Aplicación web para consultar el estado y rendimiento de múltiples servidores desde un solo lugar.',
-          en: 'A web application to inspect the status and performance of multiple servers from a single place.',
+          es: 'Construí una aplicación web para consultar el estado y rendimiento de varios servidores desde un solo lugar.',
+          en: 'I built a web application to view the status and performance of multiple servers in one place.',
         },
       },
       {
         title: { es: 'Proxy de integración', en: 'Integration proxy' },
         body: {
-          es: 'Servidor proxy para comunicarse con una API de terceros, aislando credenciales y mejorando la fiabilidad de la integración.',
-          en: 'A proxy server for a third-party API, isolating credentials and improving integration reliability.',
+          es: 'Desarrollé un proxy para consumir una API externa y mantener sus credenciales aisladas.',
+          en: 'I developed a proxy to consume a third-party API and keep its credentials isolated.',
         },
       },
       {
         title: { es: 'Portal móvil', en: 'Mobile portal' },
         body: {
-          es: 'Aplicación multiplataforma con Expo para ofrecer una experiencia consistente en iOS y Android.',
-          en: 'A cross-platform Expo application providing a consistent experience on iOS and Android.',
+          es: 'Desarrollé un portal para iOS y Android con Expo.',
+          en: 'I built an iOS and Android portal with Expo.',
         },
       },
     ],
@@ -125,29 +139,29 @@ export const experience: ExperienceEntry[] = [
     start: '2023-09',
     end: '2024-10',
     summary: {
-      es: 'Mantuve microservicios, diseñé esquemas PostgreSQL y desarrollé una aplicación completa en TypeScript con autenticación, pruebas y documentación.',
-      en: 'I maintained microservices, designed PostgreSQL schemas and built a complete TypeScript application with authentication, tests and documentation.',
+      es: 'Mantuve microservicios en producción, diseñé esquemas PostgreSQL y desarrollé una aplicación en TypeScript.',
+      en: 'I maintained production microservices, designed PostgreSQL schemas, and built a TypeScript application.',
     },
     highlights: [
       {
         title: { es: 'Microservicios en producción', en: 'Production microservices' },
         body: {
-          es: 'Mantenimiento y corrección de errores en cuatro microservicios: tres con Node.js/Express y uno con Java/Spring Boot.',
-          en: 'Maintenance and bug fixing across four microservices: three with Node.js/Express and one with Java/Spring Boot.',
+          es: 'Mantuve y corregí errores en cuatro microservicios: tres con Node.js y Express y uno con Java y Spring Boot.',
+          en: 'I maintained and fixed bugs in four microservices: three using Node.js and Express and one using Java and Spring Boot.',
         },
       },
       {
-        title: { es: 'Producto de punta a punta', en: 'End-to-end product' },
+        title: { es: 'Desarrollo de aplicación', en: 'Application development' },
         body: {
-          es: 'Diseño y desarrollo de una aplicación con Hono, Drizzle, Zod y autenticación JWT con refresh tokens.',
-          en: 'Designed and built an application with Hono, Drizzle, Zod and JWT authentication with refresh tokens.',
+          es: 'Desarrollé una aplicación con Hono, Drizzle y Zod, con autenticación JWT y refresh tokens.',
+          en: 'I built an application using Hono, Drizzle, and Zod, with JWT authentication and refresh tokens.',
         },
       },
       {
-        title: { es: 'Infraestructura y calidad', en: 'Infrastructure and quality' },
+        title: { es: 'Infraestructura y pruebas', en: 'Infrastructure and testing' },
         body: {
-          es: 'Dockerización, proxy inverso con NGINX, pruebas unitarias con Jest, documentación con Typedoc y automatización con scripts.',
-          en: 'Dockerization, an NGINX reverse proxy, Jest unit tests, Typedoc documentation and script automation.',
+          es: 'Trabajé con Docker y NGINX, pruebas unitarias con Jest, documentación con TypeDoc y scripts de automatización.',
+          en: 'I worked with Docker and NGINX, Jest unit tests, TypeDoc documentation, and automation scripts.',
         },
       },
     ],

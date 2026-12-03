@@ -187,19 +187,37 @@ test('NeuraClinic opens with a clinical workflow capture', async ({ page }) => {
   await expect(hero).toHaveAttribute('src', /record/)
 })
 
-test('Comledge publishes no source or deployment links', async ({ page }) => {
+test('Comledge publishes its public source and internal status', async ({ page }) => {
+  for (const [locale, status] of [
+    ['es', 'Herramienta interna'],
+    ['en', 'Internal tool'],
+  ]) {
+    await page.goto(`/${locale}/projects/comledge/`)
+    await expect(page.locator('.project-meta')).toContainText(status)
+    const links = await page.locator('.project-links a').evaluateAll((items) =>
+      items.map((item) => item.getAttribute('href')),
+    )
+    expect(links).toEqual(['https://github.com/zchelalo/comledge'])
+    await expect(page.locator('[data-gallery-open]')).toHaveCount(12)
+  }
+
   await page.goto('/es/projects/comledge/')
   const external = await page.locator('article a[href^="http"]').evaluateAll((links) =>
     links.map((link) => link.getAttribute('href')),
   )
-  expect(external).toEqual([])
-  await expect(page.getByText('Proyecto privado').first()).toBeVisible()
-  await expect(page.locator('[data-gallery-open]')).toHaveCount(12)
+  expect(external).toEqual(['https://github.com/zchelalo/comledge'])
 })
 
-test('Cestia links to its live app and excludes debt splitting', async ({ page }) => {
+test('Cestia links to its live app and public source, and excludes debt splitting', async ({ page }) => {
   await page.goto('/es/projects/cestia/')
   await expect(page.locator('a[href="https://cestia.chelalo.me"]')).toBeVisible()
+  const links = await page.locator('.project-links a').evaluateAll((items) =>
+    items.map((item) => item.getAttribute('href')),
+  )
+  expect(links).toEqual([
+    'https://cestia.chelalo.me',
+    'https://github.com/zchelalo/cestia',
+  ])
   await expect(page.locator('.prose')).toContainText('no calcula deudas')
 })
 

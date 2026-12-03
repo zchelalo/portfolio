@@ -77,8 +77,19 @@ for (const file of files) {
   }
 
   if (project === 'comledge') {
-    if (/https?:\/\//.test(frontmatter) || /https?:\/\//.test(body)) {
-      errors.push(`${file}: Comledge must not publish deployment or source URLs.`)
+    // Comledge is public, but only its canonical source repository may be
+    // exposed; it still must not publish a deployment URL.
+    const hrefs = [...frontmatter.matchAll(/^\s+href:\s*(\S+)\s*$/gm)].map((m) => m[1])
+    const kinds = [...frontmatter.matchAll(/^\s+kind:\s*(\S+)\s*$/gm)].map((m) => m[1])
+    const allowed = 'https://github.com/zchelalo/comledge'
+    if (hrefs.length !== 1 || hrefs[0] !== allowed) {
+      errors.push(`${file}: Comledge must publish exactly its canonical source URL.`)
+    }
+    if (kinds.length !== 1 || kinds[0] !== 'source') {
+      errors.push(`${file}: Comledge may only publish a source link.`)
+    }
+    if (/https?:\/\//.test(body)) {
+      errors.push(`${file}: Comledge must not publish deployment or body URLs.`)
     }
   }
 

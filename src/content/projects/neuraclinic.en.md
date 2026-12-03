@@ -29,11 +29,11 @@ links:
 
 ## Context
 
-NeuraClinic is a SaaS product for independent psychologists. It connects scheduling, patients, clinical records, notes, psychological assessments, files and reports in a single workflow. It is in production and separates platform administration from clinical work.
+NeuraClinic is a SaaS product for independent psychologists. It brings scheduling, patients, clinical records, notes, assessments, files and reports into one workflow. It is in production and separates platform administration from clinical work.
 
 ## Problem
 
-A small practice often spreads its operation across calendars, documents, messaging and spreadsheets. Each tool keeps part of the context, but a session needs all of it. That fragmentation increases administrative work and makes continuity between appointments harder to maintain.
+A small practice often spreads its operation across a calendar, documents, messaging and spreadsheets. Each tool keeps part of the context, but a session needs all of it. That fragmentation adds administrative work and breaks continuity between appointments.
 
 The challenge was not just adding screens. The product needed a reliable model for patients, appointments, notes, assessments and files without losing traceability, plus a clear boundary between what an administrator can do and what belongs to a psychologist.
 
@@ -41,21 +41,27 @@ The challenge was not just adding screens. The product needed a reliable model f
 
 I treated the patient record as the product's central unit. Scheduling prepares the session, notes document what happened, assessments add follow-up, and reports share information without rebuilding the case from scratch.
 
-The work covered the clinical and administrative frontend, backend service integration, authentication and authorization flows, file management and exports. I also worked on the public landing in Astro: it presents the product, explains the clinical flow and keeps the content in Spanish and English.
+I designed and built the application and its landing. The work covered the clinical and administrative frontend, backend service integration, authentication and authorization, file management, exports and the public landing in Astro, with content in Spanish and English.
 
 ## Architecture
 
 The frontend uses React, TypeScript, TanStack Router and TanStack Query. The API is organized around a Go gateway and services for authentication, billing, clinical records, files, notifications and location catalogs. The users service uses TypeScript and Drizzle on PostgreSQL.
 
-Services communicate through protobuf-defined gRPC contracts and keep independent databases. When a change needs to emit an event, I store the change and the event in the same transaction using the outbox pattern. A relay then publishes those events to RabbitMQ, and the services that need them process the result. For flows that span services, such as creating an attachment, I use saga-style compensations: if a step fails, I release or mark what was already created. That avoids relying on a distributed transaction while keeping intermediate states visible. Files combine PostgreSQL metadata with S3-compatible storage and pre-signed upload and download URLs.
+I chose this separation mainly to practice. For the expected demand, it is more architecture than I need; the advantage is that each service can scale up or down on its own, and the cost is more operations and eventual consistency. If demand grew, the idea is to scale only the services that need it; I do not present that as a capability proven at that scale.
+
+Services communicate through protobuf-defined gRPC contracts and keep independent databases. The contracts live in a separate repository and are checked with Buf: `buf lint` and `buf breaking` against the main branch before services are updated. That keeps the history ordered and catches incompatible changes; it does not prevent every integration failure. When a change needs to emit an event, I store the change and the event in the same local transaction using the outbox pattern. A relay publishes pending records to RabbitMQ; if publication fails, the record stays pending for the next attempt.
+
+The attachment flow shows where the boundaries are. The file service reserves the upload and returns a pre-signed URL. On confirmation, it writes the file status and the event in the same transaction; the relay publishes them afterwards. If the records service fails after reserving the upload, it attempts to mark the attachment as abandoned. Deleting the object is an additional attempt, not a guarantee: there is no distributed transaction or cross-service rollback.
+
+Files combine PostgreSQL metadata with S3-compatible storage and pre-signed upload and download URLs.
 
 ## Decisions
 
-- **Capability-based boundaries.** I separated authentication, records, files and billing so each area can evolve without turning the gateway into a logic monolith.
-- **Consistency without distributed transactions.** Each service keeps its own database. Events leave through the outbox, and cross-service flows are compensated when a step fails.
+- **Capability-based boundaries.** I separated authentication, records, files and billing into services with gRPC contracts and their own databases. That lets each part be deployed and scaled separately, but adds operations, observability and intermediate states a monolith would not have.
+- **Consistency without distributed transactions.** Each service keeps its own database. Events leave through the outbox, and cross-service flows are compensated when a step fails. There is no exactly-once delivery guarantee or global rollback; there are explicit states and retries.
 - **Two layers of authorization.** The interface protects navigation, but access decisions are also enforced in the services. Administrative and clinical flows use distinct guards and permissions.
 - **Files outside the database.** The database stores metadata and relationships; binary content lives in object storage and is served through temporary URLs.
-- **Server-side reports.** I generate patient, note and assessment exports in the backend so the screen, PDF and XLSX share the same source.
+- **Server-side reports.** I generate patient, note and assessment exports in the backend so the screen, PDF and XLSX share the same model.
 - **A local location catalog.** Address suggestions use imported catalogs instead of depending on a geocoding service at runtime.
 - **Tests across viewports.** I check the public frontend routes at 320, 768, 1024 and 1440 px to catch overflow and load errors.
 

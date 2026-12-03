@@ -16,12 +16,16 @@ export type CertificationEntry = {
   href: string
 }
 
+/**
+ * Degree confirmed by the owner. The English label is descriptive; it does not
+ * assert a separate credential or an international equivalence.
+ */
 export const education: EducationEntry[] = [
   {
     institution: 'Universidad Tecnológica de Nogales',
     degree: {
       es: 'Ingeniería en Desarrollo y Gestión de Software',
-      en: 'Engineer in Software Development and Management',
+      en: 'Degree in Software Development and Management',
     },
     start: 2021,
     end: 2025,

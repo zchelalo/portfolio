@@ -30,12 +30,12 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'quality',
     title: { es: 'Pruebas y documentación', en: 'Testing and documentation' },
-    items: ['Go testing', 'Playwright', 'Vitest / Jest', 'Technical writing'],
+    items: ['Go testing', 'Playwright', 'Vitest / Jest', 'Technical documentation'],
   },
 ]
 
 /** Owner-confirmed interests. Phrased as interests, not as delivered work. */
 export const interests: Localized = {
-  es: 'Fuera del backend de producto, me interesan la infraestructura, la automatización y CI/CD. Estoy explorando límites y cancelación con contexto en Go dentro de ChaosLab.',
-  en: 'Beyond product backend work, I am interested in infrastructure, automation and CI/CD. I am exploring limits and context cancellation in Go through ChaosLab.',
+  es: 'En ChaosLab estoy trabajando con pools de workers y pruebas de concurrencia en Go. La cancelación con context es uno de los siguientes temas que quiero explorar.',
+  en: "In ChaosLab, I'm working with worker pools and concurrency tests in Go. Context cancellation is one of the next topics I want to explore.",
 }
