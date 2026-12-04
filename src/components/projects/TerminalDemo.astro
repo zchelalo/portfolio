@@ -11,10 +11,10 @@ const dict = getDictionary(locale)
 
 const lines = compact
   ? [
-      { text: '$ chaoslab -url http://127.0.0.1:8080/ -workers 3', prompt: true },
+      { text: '$ chaoslab -url http://127.0.0.1:8080/ -requests 5 -workers 3', prompt: true },
       { text: 'Attempts: 5', prompt: false },
       { text: 'Success Count: 5', prompt: false },
-      { text: 'HTTP Unsuccessful: 0', prompt: false },
+      { text: 'HTTP Unsuccessful Count: 0', prompt: false },
     ]
   : [
       { text: '$ chaoslab -url http://127.0.0.1:8080/health -requests 5 -workers 3', prompt: true },

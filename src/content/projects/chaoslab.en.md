@@ -16,7 +16,7 @@ stack:
   - Testing
 highlights:
   - A bounded worker pool, configurable with `-workers` and capped at the request count.
-  - An HTTP client with a timeout, response limit and redirects disabled.
+  - HTTP client with a timeout and redirects disabled; a 1 MB read limit when the body is measured.
   - A deliberate restriction to `127.0.0.1` and at most 20 requests.
   - The sequential route kept as a reference for comparison.
 ---
@@ -37,20 +37,20 @@ I also needed a clear safety boundary. Generating traffic against third-party se
 
 The CLI runs concurrent requests with a bounded worker pool. `-workers` sets the pool size (3 by default), and the generator caps it at the request count, so it never creates more goroutines than needed. The sequential route remains in the load layer as a reference, but the CLI uses the concurrent path.
 
-Safety and measurement were designed before speed: URL validation, body limits and timeouts belong to the HTTP client; result classification belongs to the load domain.
+Safety and measurement were designed before speed: the generator validates the destination, while the HTTP client owns the timeout, redirects and optional body reads. Result classification belongs to the load domain.
 
 ## Architecture
 
 The implementation uses the Go standard library. `cmd/main.go` parses `-url`, `-requests` and `-workers`, builds the client and generator, runs `GenerateLoadConcurrent` and prints a summary. `internal/httpclient` encapsulates the transport; `internal/load` contains execution, classification and the sequential reference route; `internal/workerpool` implements the bounded pool with `sync.WaitGroup`.
 
-The client sets a two-second timeout, disables redirects and can read the body with a 1 MB limit. The current CLI runs the concurrent path without measuring the body, so that read limit is not exercised in this run; the incomplete-response category applies when the body is measured. The generator validates the `http` scheme, a `127.0.0.1` host, a request count between 1 and 20, and caps the pool at the request count.
+The client sets a two-second timeout, disables redirects and can read the body with a 1 MB limit. The current CLI runs the concurrent path without measuring the body, so that read limit is not exercised in this run; the incomplete-response category can only count responses when the body is measured. The generator validates the `http` scheme, a `127.0.0.1` host, a request count between 1 and 20, and caps the pool at the request count.
 
 ## Decisions
 
 - **Measure before optimizing.** The sequential route remains available as the baseline. Without it, comparing concurrency would be only an impression.
-- **Visible limits.** The request maximum and response size are part of the contract, not internal details.
+- **Visible limits.** The request maximum and destination validation are part of the contract. The 1 MB read limit applies only when the run measures the body.
 - **Fail explicitly.** An invalid URL, a disallowed scheme or an external host is rejected before any traffic is sent.
-- **Useful classification.** The summary separates successful responses, unsuccessful HTTP responses and request failures. The incomplete-response category can only appear when the run reads the body.
+- **Useful classification.** The summary separates successful responses, unsuccessful HTTP responses and request failures. The incomplete-response category can only be non-zero when the run reads the body.
 - **Bounded concurrency.** A fixed pool avoids spawning one uncontrolled goroutine per request; its size is set with `-workers` and never exceeds the request count.
 - **Aggregate time, not wall time.** `Total Elapsed Time` sums individual durations. With concurrent requests, that sum can exceed the wall-clock duration of the run.
 - **Tests with checkpoints.** The pool tests use `testing/synctest` to block tasks and count how many started before releasing them. The bound is checked with that count; `synctest.Wait()` alone does not prove the limit.

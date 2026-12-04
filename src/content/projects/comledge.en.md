@@ -29,7 +29,7 @@ links:
 
 ## Context
 
-Comledge is a private platform for organizing knowledge inside an organization. It brings articles, classifications, versions, publishing, attachments, collections and user administration under one permission system.
+Comledge is an internal platform for organizing knowledge inside an organization. It brings articles, classifications, versions, publishing, attachments, collections and user administration under one permission system.
 
 I built Comledge as an Nx monorepo: a Go API, a React SPA and an end-to-end Playwright suite. The product has no public deployment URL; the repository is public, and this case is based on the actual work and a local environment with example data.
 
@@ -54,7 +54,7 @@ Pagination uses a cursor. When ordering by update time, the key combines `update
 ## Decisions
 
 - **A modular monolith for the scope.** I chose a modular monolith because this is an internal tool with a single deployment. The domain boundaries allow extracting a part later, but I do not present that as automatic separation.
-- **Permissions before returning the page.** The query filters by type and level rules before pagination; the article-level check runs on the server before responding. The client never receives results it cannot read, and the filter is not applied to a page that was already trimmed.
+- **Permissions before returning the page.** The query filters by type and level rules before pagination; the article-level check runs on the server before responding. The client never receives results it cannot read.
 - **Two access axes.** Type and level rules reduce repeated configuration; article rules allow specific exceptions.
 - **Roles and direct permissions.** Roles group capabilities, but a user can also receive specific global permissions. Password rotation invalidates previously issued tokens through a credential version.
 - **Version and publication are separate.** Editing is not publishing. The lifecycle keeps history and allows archiving without deleting content.
@@ -64,6 +64,6 @@ Pagination uses a cursor. When ordering by update time, the key combines `update
 
 ## Outcomes and status
 
-Comledge covers authentication, users and permissions, articles and versions, publishing, Markdown import, attachments, external links, ACL-aware search and auditing. Collection administration and permission definitions do not yet have a complete experience, and I prefer to show that instead of presenting them as finished.
+Comledge covers authentication, users and permissions, articles and versions, publishing, Markdown import, attachments, external links, ACL-aware search and auditing. Collection administration and permission definitions do not yet have a complete experience.
 
 For the screenshots I prepared an example article, “Team onboarding guide,” with sections, a table and a linked resource. The environment is local and the data is fictional; no organization names, document content, internal endpoints or deployment addresses are published.

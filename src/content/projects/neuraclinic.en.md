@@ -47,7 +47,7 @@ I designed and built the application and its landing. The work covered the clini
 
 The frontend uses React, TypeScript, TanStack Router and TanStack Query. The API is organized around a Go gateway and services for authentication, billing, clinical records, files, notifications and location catalogs. The users service uses TypeScript and Drizzle on PostgreSQL.
 
-I chose this separation mainly to practice. For the expected demand, it is more architecture than I need; the advantage is that each service can scale up or down on its own, and the cost is more operations and eventual consistency. If demand grew, the idea is to scale only the services that need it; I do not present that as a capability proven at that scale.
+I chose a microservices architecture to deepen my understanding of distributed systems and their operational challenges. A monolith would have been sufficient for the initial demand, but this decision gave me hands-on experience with inter-service communication, eventual consistency, and the possibility of deploying services independently. The trade-off was greater operational complexity. The architecture allows services to scale independently, although I have not yet validated its behavior under high load.
 
 Services communicate through protobuf-defined gRPC contracts and keep independent databases. The contracts live in a separate repository and are checked with Buf: `buf lint` and `buf breaking` against the main branch before services are updated. That keeps the history ordered and catches incompatible changes; it does not prevent every integration failure. When a change needs to emit an event, I store the change and the event in the same local transaction using the outbox pattern. A relay publishes pending records to RabbitMQ; if publication fails, the record stays pending for the next attempt.
 
@@ -57,7 +57,7 @@ Files combine PostgreSQL metadata with S3-compatible storage and pre-signed uplo
 
 ## Decisions
 
-- **Capability-based boundaries.** I separated authentication, records, files and billing into services with gRPC contracts and their own databases. That lets each part be deployed and scaled separately, but adds operations, observability and intermediate states a monolith would not have.
+- **Capability-based boundaries.** I separated authentication, records, files and billing into services with gRPC contracts and their own databases. That offers the ability to deploy and scale each part separately, but adds operations, observability and intermediate states a monolith would not have.
 - **Consistency without distributed transactions.** Each service keeps its own database. Events leave through the outbox, and cross-service flows are compensated when a step fails. There is no exactly-once delivery guarantee or global rollback; there are explicit states and retries.
 - **Two layers of authorization.** The interface protects navigation, but access decisions are also enforced in the services. Administrative and clinical flows use distinct guards and permissions.
 - **Files outside the database.** The database stores metadata and relationships; binary content lives in object storage and is served through temporary URLs.

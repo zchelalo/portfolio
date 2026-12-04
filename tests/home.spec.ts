@@ -32,6 +32,10 @@ for (const locale of locales) {
     await expect(page.locator('.hero-lead')).not.toContainText(
       /Go|TypeScript|PostgreSQL|AWS/,
     )
+    await expect(page.locator('#capabilities')).toContainText('C#')
+    await expect(page.locator('#capabilities')).toContainText('Nx')
+    await expect(page.locator('#capabilities')).toContainText('Node.js')
+    await expect(page.locator('#capabilities')).toContainText('SQL Server')
     await expect(page.locator('.nav-desktop a').first()).toHaveAttribute(
       'href',
       `/${locale.code}/#projects`,
@@ -52,9 +56,10 @@ test('every project preview carries real visual media', async ({ page }) => {
   await expect(page.locator('.feature img')).toHaveCount(1)
   await expect(page.locator('.preview img')).toHaveCount(2)
   await expect(page.locator('.preview pre')).toHaveCount(1)
-  await expect(page.locator('.preview').filter({ hasText: 'ChaosLab' })).toContainText(
-    'Ejemplo ilustrativo',
-  )
+  const chaosPreview = page.locator('.preview').filter({ hasText: 'ChaosLab' })
+  await expect(chaosPreview).toContainText('Ejemplo ilustrativo')
+  await expect(chaosPreview).toContainText('-requests 5')
+  await expect(chaosPreview).toContainText('HTTP Unsuccessful Count')
 })
 
 test('projects appear before experience and the resume is reachable', async ({ page }) => {

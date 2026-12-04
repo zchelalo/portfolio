@@ -10,12 +10,12 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'languages',
     title: { es: 'Lenguajes', en: 'Languages' },
-    items: ['Go', 'TypeScript', 'JavaScript', 'SQL', 'HTML/CSS'],
+    items: ['Go', 'TypeScript', 'C#', 'JavaScript', 'SQL', 'HTML/CSS'],
   },
   {
     id: 'backend',
     title: { es: 'Backend y datos', en: 'Backend and data' },
-    items: ['PostgreSQL', 'gRPC', 'REST', 'RabbitMQ', 'sqlc', 'Drizzle', 'Zod'],
+    items: ['PostgreSQL', 'SQL Server', 'Node.js', 'gRPC', 'REST', 'RabbitMQ', 'sqlc', 'Drizzle', 'Zod'],
   },
   {
     id: 'frontend',
@@ -25,7 +25,7 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'infrastructure',
     title: { es: 'Infraestructura y entrega', en: 'Infrastructure and delivery' },
-    items: ['AWS', 'Docker', 'GitHub Actions', 'NGINX', 'Terraform', 'MinIO'],
+    items: ['AWS', 'Docker', 'GitHub Actions', 'NGINX', 'Terraform', 'MinIO', 'Nx'],
   },
   {
     id: 'quality',
