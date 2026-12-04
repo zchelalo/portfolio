@@ -12,19 +12,19 @@ const copy = {
     aria: 'Ruta de ejecución de ChaosLab',
     cli: 'CLI: -url, -requests, -workers',
     validate: 'Validación: http, 127.0.0.1, 1–20',
-    client: 'Cliente HTTP: 2 s, 1 MB, sin redirects',
+    client: 'Cliente HTTP: 2 s, sin redirects',
     run: 'Pool de workers acotado',
     classify: 'Clasificación y resumen',
-    note: 'La suma de duraciones es tiempo agregado, no tiempo de pared. La ruta secuencial permanece en la capa de carga como referencia.',
+    note: 'La CLI actual no mide el cuerpo de la respuesta; el límite de 1 MB solo aplica cuando se lee. La suma de duraciones es tiempo agregado, no tiempo de pared. La ruta secuencial se conserva como referencia.',
   },
   en: {
     aria: 'ChaosLab execution path',
     cli: 'CLI: -url, -requests, -workers',
     validate: 'Validation: http, 127.0.0.1, 1–20',
-    client: 'HTTP client: 2 s, 1 MB, no redirects',
+    client: 'HTTP client: 2 s, no redirects',
     run: 'Bounded worker pool',
     classify: 'Classification and summary',
-    note: 'Total elapsed is the sum of individual durations, not wall-clock time. The sequential route remains in the load layer as a reference.',
+    note: 'The current CLI does not measure the response body; the 1 MB limit only applies when the body is read. The sum of request durations is aggregate time, not wall-clock time. The sequential path remains as a reference.',
   },
 }
 

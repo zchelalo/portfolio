@@ -235,11 +235,22 @@ test('ChaosLab documents its concurrent worker pool', async ({ page }) => {
   await expect(page.locator('.prose')).toContainText('Conceptual')
   await expect(page.locator('.prose')).toContainText(/worker pool/i)
   await expect(page.locator('.project-figure')).toContainText('Bounded worker pool')
+  await expect(page.locator('.project-figure')).toContainText('HTTP client: 2 s, no redirects')
+  await expect(page.locator('.project-figure')).not.toContainText('1 MB, no redirects')
+  await expect(page.locator('.project-figure')).toContainText('does not measure the response body')
   await expect(page.locator('.project-meta')).toContainText('Working')
   await expect(page.locator('body')).not.toContainText(/not exposed|internal layer/i)
   await expect(page.locator('.prose')).not.toContainText('github.com')
   await expect(page.locator('.terminal__note')).toContainText('Illustrative')
   await expect(page.locator('.terminal')).toContainText('-workers')
+
+  await page.goto('/es/projects/chaoslab/')
+  await expect(page.locator('.project-figure')).toContainText('Cliente HTTP: 2 s, sin redirects')
+  await expect(page.locator('.project-figure')).not.toContainText('1 MB, sin redirects')
+  await expect(page.locator('.project-figure')).toContainText('no mide el cuerpo')
+  await expect(page.locator('.aside-stack__points')).toContainText(
+    'lectura de 1 MB cuando se mide el cuerpo',
+  )
 })
 
 test('technical figures expose readable text, not images', async ({ page }) => {

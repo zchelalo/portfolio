@@ -47,7 +47,7 @@ Diseñé y construí la aplicación y su landing. El trabajo incluyó el fronten
 
 El frontend usa React, TypeScript, TanStack Router y TanStack Query. La API se organiza alrededor de un gateway en Go y servicios para autenticación, facturación, expediente clínico, archivos, notificaciones y catálogos de ubicación. El servicio de usuarios usa TypeScript y Drizzle sobre PostgreSQL.
 
-Elegí esta separación sobre todo para practicar. Para la demanda esperada, es más arquitectura de la que necesito; la ventaja es que cada servicio puede escalar por separado, hacia arriba o hacia abajo, y el costo es más operación y consistencia eventual. Si la demanda creciera, la idea es escalar solo los servicios que lo necesiten; no lo presento como una capacidad probada a esa escala.
+Elegí una arquitectura de microservicios para profundizar en los sistemas distribuidos y sus desafíos operativos. Un monolito habría sido suficiente para la demanda inicial; esta decisión me permitió trabajar con comunicación entre servicios, consistencia eventual y la posibilidad de desplegar servicios por separado. A cambio, aumentó la complejidad operativa. La arquitectura permite escalar cada servicio por separado, aunque todavía no he validado su comportamiento bajo cargas elevadas.
 
 Los servicios se comunican por contratos gRPC definidos en protobuf y mantienen bases de datos independientes. Los contratos viven en un repositorio aparte y se validan con Buf: `buf lint` y `buf breaking` contra la rama principal antes de actualizar los servicios. Eso ordena el historial y detecta cambios incompatibles; no impide todos los fallos de integración. Cuando un cambio debe emitir un evento, guardo el cambio y el evento en la misma transacción local con el patrón outbox. Un relay publica los pendientes en RabbitMQ; si la publicación falla, el registro queda pendiente para el siguiente intento.
 
@@ -57,7 +57,7 @@ Los archivos combinan metadatos en PostgreSQL con almacenamiento compatible con 
 
 ## Decisiones
 
-- **Límites por capacidad.** Separé autenticación, expediente, archivos y facturación en servicios con contratos gRPC y bases propias. La separación permite desplegar y escalar cada parte por separado, pero añade operación, observabilidad y estados intermedios que un monolito no tendría.
+- **Límites por capacidad.** Separé autenticación, expediente, archivos y facturación en servicios con contratos gRPC y bases propias. La separación ofrece la posibilidad de desplegar y escalar cada parte por separado, pero añade operación, observabilidad y estados intermedios que un monolito no tendría.
 - **Consistencia sin transacciones distribuidas.** Cada servicio conserva su base. Los eventos salen por outbox y los flujos entre servicios se compensan cuando un paso falla. No hay garantía de entrega exactly-once ni rollback global; hay estados explícitos y reintentos.
 - **Autorización en dos niveles.** La interfaz protege la navegación, pero las decisiones de acceso también se validan en los servicios. Los flujos administrativos y clínicos usan guardas y permisos distintos.
 - **Archivos fuera de la base de datos.** La base conserva metadatos y relaciones; el contenido binario vive en almacenamiento de objetos y se sirve mediante URLs temporales.

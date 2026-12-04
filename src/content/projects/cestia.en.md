@@ -60,11 +60,11 @@ Cestia is an Nx monorepo with a Go API and a React and TypeScript SPA. PostgreSQ
 - **Idempotency.** Recording, correcting or reversing a purchase requires a key. The key is stored with the operation, the resource and a fingerprint of the payload inside the same transaction. An identical retry can return the stored response; a key reused with different data returns a conflict. The idempotency window is 30 days.
 - **Version checks.** Recording a purchase checks the item's version; correcting or reversing checks the purchase's version. If it does not match, the operation returns a conflict instead of overwriting recent work.
 - **History as part of the model.** Actions are recorded as activity with actor, context and payload. Traceability is not reconstructed later.
-- **No balances.** There is no debt table or settlement calculation. History shows contributions, not obligations.
+- **No balances.** There is no debt table or settlement calculation.
 - **Desktop and mobile tests.** Playwright walks through sign-up, email verification, purchases and groups in both layouts.
 
 ## Outcomes and status
 
 Cestia is deployed at `cestia.chelalo.me`. It includes verified accounts, personal lists, groups, invitations, purchase recording and correction, expenses and history. The screenshots in this case come from the application running in a local environment with fictional accounts and data; no real production data is published.
 
-The product keeps growing. Purchases, permissions and history are already in production, and the next improvements build on that same model.
+The product keeps growing on the purchases, permissions and history already in production.

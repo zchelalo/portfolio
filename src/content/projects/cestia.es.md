@@ -60,11 +60,11 @@ Cestia es un monorepo Nx con una API en Go y una SPA en React con TypeScript. Po
 - **Idempotencia.** Registrar, corregir o revertir una compra requiere una clave. La clave se guarda con la operación, el recurso y una huella del payload dentro de la misma transacción. Un reintento idéntico puede recuperar la respuesta almacenada; una clave reutilizada con otros datos devuelve conflicto. La ventana de idempotencia es de 30 días.
 - **Control de versión.** Al registrar una compra se comprueba la versión del artículo; al corregir o revertir, la de la compra. Si no coincide, la operación devuelve un conflicto en lugar de sobrescribir cambios recientes.
 - **Historial como parte del modelo.** Las acciones quedan registradas en actividad, con actor, contexto y payload. La trazabilidad no se reconstruye después.
-- **Sin balances.** No existe una tabla de deudas ni un cálculo de liquidaciones. El historial muestra aportaciones, no obligaciones.
+- **Sin balances.** No existe una tabla de deudas ni un cálculo de liquidaciones.
 - **Pruebas en desktop y móvil.** Recorro con Playwright el registro, la verificación por correo, las compras y los grupos en ambos formatos.
 
 ## Resultados y estado
 
 Cestia está desplegada en `cestia.chelalo.me`. La aplicación incluye cuentas verificadas, listas personales, grupos, invitaciones, registro y corrección de compras, gastos e historial. Las capturas de esta ficha provienen de la aplicación ejecutada en un entorno local con cuentas y datos ficticios; no se publican datos reales de producción.
 
-El producto sigue creciendo. La base de compras, permisos e historial ya está en producción, y las siguientes mejoras se van incorporando sobre ese mismo modelo.
+El producto sigue creciendo sobre la base de compras, permisos e historial que ya está en producción.

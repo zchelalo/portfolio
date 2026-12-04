@@ -29,7 +29,7 @@ links:
 
 ## Contexto
 
-Comledge es una plataforma privada para organizar conocimiento dentro de una organización. Reúne artículos, clasificaciones, versiones, publicación, adjuntos, colecciones y administración de usuarios bajo un mismo sistema de permisos.
+Comledge es una plataforma interna para organizar conocimiento dentro de una organización. Reúne artículos, clasificaciones, versiones, publicación, adjuntos, colecciones y administración de usuarios bajo un mismo sistema de permisos.
 
 Construí Comledge como un monorepo Nx: una API en Go, una SPA en React y pruebas end-to-end con Playwright. El producto no tiene una URL pública de despliegue; el repositorio es público y este caso se apoya en el trabajo real y en un entorno local con datos de ejemplo.
 
@@ -54,7 +54,7 @@ La paginación usa un cursor. En el orden por actualización, la clave combina `
 ## Decisiones
 
 - **Monolito modular por alcance.** Elegí un monolito modular porque es una herramienta interna con un solo despliegue. Los límites por dominio permiten extraer una parte si hace falta, pero no lo presento como una separación automática.
-- **Permisos antes de devolver la página.** La consulta filtra por reglas de tipo y nivel antes de paginar; la comprobación por artículo se hace en el servidor antes de responder. Así el cliente no recibe resultados que no puede leer y el filtro no se aplica sobre una página ya recortada.
+- **Permisos antes de devolver la página.** La consulta filtra por reglas de tipo y nivel antes de paginar; la comprobación por artículo se hace en el servidor antes de responder. Así el cliente no recibe resultados que no puede leer.
 - **Dos ejes de acceso.** Las reglas por tipo y nivel reducen configuración repetitiva; las reglas por artículo permiten excepciones concretas.
 - **Roles y permisos directos.** Los roles agrupan capacidades, pero un usuario también puede recibir permisos globales específicos. La rotación de contraseña invalida tokens emitidos previamente mediante una versión de credencial.
 - **Versión y publicación separadas.** Editar no equivale a publicar. El ciclo de vida conserva historial y permite archivar sin borrar el contenido.
@@ -64,6 +64,6 @@ La paginación usa un cursor. En el orden por actualización, la clave combina `
 
 ## Resultados y estado
 
-Comledge cubre autenticación, usuarios y permisos, artículos y versiones, publicación, importación Markdown, adjuntos, enlaces externos, búsqueda con ACL y auditoría. La administración de colecciones y la definición de permisos todavía no tienen una experiencia completa, y prefiero mostrarlo así en lugar de presentarlas como terminadas.
+Comledge cubre autenticación, usuarios y permisos, artículos y versiones, publicación, importación Markdown, adjuntos, enlaces externos, búsqueda con ACL y auditoría. La administración de colecciones y la definición de permisos todavía no tienen una experiencia completa.
 
 Para las capturas preparé un artículo de ejemplo, «Guía de incorporación al equipo», con secciones, una tabla y un enlace de recursos. El entorno es local y los datos son ficticios; no se publican nombres de organizaciones, contenido documental, endpoints internos ni direcciones de despliegue.

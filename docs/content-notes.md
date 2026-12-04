@@ -104,6 +104,28 @@ Orden confirmado por el propietario: **NeuraClinic, Comledge, Cestia**. Los PDF 
 nombres de empresas que ya publicaba; la política de anonimizar el sitio no se aplicó al CV
 en este encargo.
 
+Actualización del 3 de diciembre de 2026: ambos CV incluyen el equipo de cuatro personas
+(anteriormente seis), los resultados de SQL, la normalización de contabilidad y facturación,
+la entrega en equipo de firma/ECO/BOM, los flujos industriales y la migración en curso. El
+stack del puesto es `C# · React · Go · SQL · Nx · Git`; se añadieron C#, Nx, SQL Server, RabbitMQ, sqlc y
+Terraform al inventario del CV. Se regeneraron ambos PDF y se verificaron en dos páginas.
+
+No se modificaron los nombres de empresas, el puesto concurrente, sus fechas, las
+afirmaciones de cobertura o downtime, el primer lugar académico ni el póster
+de COMIA. Confirmado por el propietario el 4 de diciembre de 2026:
+
+- Los nombres de empresas se mantienen en los PDF públicos.
+- El solapamiento con el puesto concurrente es correcto: trabajó en ambos lados al mismo tiempo.
+- Las afirmaciones de cobertura, downtime, primer lugar académico y COMIA son correctas.
+- Node.js y SQL Server se añaden al inventario web; también se usa PostgreSQL en el trabajo.
+
+## ChaosLab
+
+Estado verificado contra el checkout local en `fdff648`: la CLI ejecuta
+`GenerateLoadConcurrent(false)`, por lo que no lee el cuerpo; el límite de 1 MB solo se aplica
+cuando la medición del cuerpo está activa. La etiqueta del diagrama y la terminal se alinearon
+con ese comportamiento, y la terminal compacta declara `-requests 5`.
+
 ## Pendientes antes de publicar
 
 - Regenerar los PDF de `public/files/` con `pnpm run build:cv` si cambian las fechas o los
