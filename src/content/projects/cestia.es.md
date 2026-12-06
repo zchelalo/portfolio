@@ -5,8 +5,8 @@ title: Cestia
 summary: Aplicación para registrar compras y gastos personales o compartidos, con listas, grupos e historial.
 hook: Idempotencia y control de versiones
 role: Backend y producto
-period: '2026 — Actualidad'
-status: En producción
+period: '2026'
+status: Proyecto archivado
 order: 3
 featured: false
 stack:
@@ -22,9 +22,6 @@ highlights:
   - Idempotencia y control de versión en compras, correcciones y reversiones.
   - Historial de actividad para reconstruir quién hizo qué.
 links:
-  - label: Aplicación
-    href: https://cestia.chelalo.me
-    kind: live
   - label: Código fuente
     href: https://github.com/zchelalo/cestia
     kind: source
@@ -52,7 +49,7 @@ Hay dos problemas distintos. Un reintento es la misma operación enviada otra ve
 
 ## Arquitectura
 
-Cestia es un monorepo Nx con una API en Go y una SPA en React con TypeScript. PostgreSQL guarda el modelo y sqlc genera las consultas. En producción corre en Lightsail, con PostgreSQL en un disco adjunto, respaldos en S3, correo mediante SES y despliegues con GitHub Actions y OIDC. El código está disponible en GitHub.
+Cestia es un monorepo Nx con una API en Go y una SPA en React con TypeScript. PostgreSQL guarda el modelo y sqlc genera las consultas. El despliegue anterior corría en Lightsail, con PostgreSQL en un disco adjunto, respaldos en S3, correo mediante SES y despliegues con GitHub Actions y OIDC. El código está disponible en GitHub.
 
 ## Decisiones
 
@@ -65,6 +62,6 @@ Cestia es un monorepo Nx con una API en Go y una SPA en React con TypeScript. Po
 
 ## Resultados y estado
 
-Cestia está desplegada en `cestia.chelalo.me`. La aplicación incluye cuentas verificadas, listas personales, grupos, invitaciones, registro y corrección de compras, gastos e historial. Las capturas de esta ficha provienen de la aplicación ejecutada en un entorno local con cuentas y datos ficticios; no se publican datos reales de producción.
+Cestia está archivada y su aplicación ya no está disponible. La aplicación incluía cuentas verificadas, listas personales, grupos, invitaciones, registro y corrección de compras, gastos e historial. Las capturas de esta ficha provienen de la aplicación ejecutada en un entorno local con cuentas y datos ficticios; no se publican datos reales de producción.
 
-El producto sigue creciendo sobre la base de compras, permisos e historial que ya está en producción.
+El proyecto queda como referencia; el código y las capturas se conservan.

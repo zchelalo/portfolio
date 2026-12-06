@@ -131,7 +131,6 @@ test('built case studies only link to public destinations', async ({ request }) 
   const allowedHosts = new Set([
     'chelalo.me',
     'www.chelalo.me',
-    'cestia.chelalo.me',
     'neuraclinic.app',
     'github.com',
     'www.linkedin.com',

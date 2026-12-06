@@ -5,8 +5,8 @@ title: Cestia
 summary: An app for tracking personal and shared purchases, with lists, groups and activity history.
 hook: Idempotency and version checks
 role: Backend and product
-period: '2026 — Present'
-status: In production
+period: '2026'
+status: Archived project
 order: 3
 featured: false
 stack:
@@ -22,9 +22,6 @@ highlights:
   - Idempotency and version checks for purchases, corrections and reversals.
   - An activity history that shows who did what.
 links:
-  - label: Application
-    href: https://cestia.chelalo.me
-    kind: live
   - label: Source code
     href: https://github.com/zchelalo/cestia
     kind: source
@@ -52,7 +49,7 @@ There are two different problems here. A retry is the same operation sent again,
 
 ## Architecture
 
-Cestia is an Nx monorepo with a Go API and a React and TypeScript SPA. PostgreSQL holds the model and sqlc generates the queries. Production runs on Lightsail with PostgreSQL on an attached disk, S3 backups, SES email and deployments through GitHub Actions with OIDC. The code is available on GitHub.
+Cestia is an Nx monorepo with a Go API and a React and TypeScript SPA. PostgreSQL holds the model and sqlc generates the queries. The previous deployment ran on Lightsail with PostgreSQL on an attached disk, S3 backups, SES email and deployments through GitHub Actions with OIDC. The code is available on GitHub.
 
 ## Decisions
 
@@ -65,6 +62,6 @@ Cestia is an Nx monorepo with a Go API and a React and TypeScript SPA. PostgreSQ
 
 ## Outcomes and status
 
-Cestia is deployed at `cestia.chelalo.me`. It includes verified accounts, personal lists, groups, invitations, purchase recording and correction, expenses and history. The screenshots in this case come from the application running in a local environment with fictional accounts and data; no real production data is published.
+Cestia is archived and the application is no longer available. It included verified accounts, personal lists, groups, invitations, purchase recording and correction, expenses and history. The screenshots in this case come from the application running in a local environment with fictional accounts and data; no real production data is published.
 
-The product keeps growing on the purchases, permissions and history already in production.
+The project is kept as a reference; the code and screenshots remain available.

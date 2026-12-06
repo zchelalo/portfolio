@@ -77,8 +77,8 @@ Fechas confirmadas: las del portafolio anterior.
 - Artículos: no hay primera pieza revisada. No habilitar la sección ni la navegación.
 - Comledge: el propietario autorizó el 2 de diciembre de 2026 enlazar su repositorio público
   (`https://github.com/zchelalo/comledge`) como código fuente. No hay URL de despliegue.
-  El repositorio de Cestia también es público (`https://github.com/zchelalo/cestia`); su
-  enlace de aplicación se mantiene.
+  El repositorio de Cestia también es público (`https://github.com/zchelalo/cestia`). La
+  aplicación se dio de baja; el caso queda como proyecto archivado, solo con enlace al código.
 
 ## Decisiones visuales V3
 

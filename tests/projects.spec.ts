@@ -208,17 +208,32 @@ test('Comledge publishes its public source and internal status', async ({ page }
   expect(external).toEqual(['https://github.com/zchelalo/comledge'])
 })
 
-test('Cestia links to its live app and public source, and excludes debt splitting', async ({ page }) => {
-  await page.goto('/es/projects/cestia/')
-  await expect(page.locator('a[href="https://cestia.chelalo.me"]')).toBeVisible()
-  const links = await page.locator('.project-links a').evaluateAll((items) =>
-    items.map((item) => item.getAttribute('href')),
+test('Cestia is archived with its source and captures', async ({ page }) => {
+  for (const [locale, status] of [
+    ['es', 'Proyecto archivado'],
+    ['en', 'Archived project'],
+  ]) {
+    await page.goto(`/${locale}/projects/cestia/`)
+    await expect(page.locator('.project-meta')).toContainText(status)
+    const links = await page.locator('.project-links a').evaluateAll((items) =>
+      items.map((item) => item.getAttribute('href')),
+    )
+    expect(links).toEqual(['https://github.com/zchelalo/cestia'])
+    await expect(page.locator('.prose')).toContainText(
+      locale === 'es' ? 'no calcula deudas' : 'does not calculate debts',
+    )
+    await expect(page.locator('[data-gallery-open]')).toHaveCount(12)
+    await expect(page.locator('.project-media img')).toHaveCount(1)
+  }
+
+  await page.goto('/es/')
+  await expect(page.locator('.preview').filter({ hasText: 'Cestia' })).toContainText(
+    'Proyecto archivado',
   )
-  expect(links).toEqual([
-    'https://cestia.chelalo.me',
-    'https://github.com/zchelalo/cestia',
-  ])
-  await expect(page.locator('.prose')).toContainText('no calcula deudas')
+  await page.goto('/es/projects/')
+  await expect(page.locator('.preview').filter({ hasText: 'Cestia' })).toContainText(
+    'Proyecto archivado',
+  )
 })
 
 test('Cestia publishes real local captures instead of an interface mockup', async ({ page }) => {
